@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f7">
+<title>وين الاختلاف؟</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:#654b68;background:linear-gradient(135deg,#fff0f7,#f0edff);min-height:100vh}
+.app{max-width:1050px;margin:auto;padding:14px}.header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.logo{font-size:clamp(24px,4vw,36px);font-weight:900;color:#bd6099}.logo span{background:white;border-radius:14px;padding:7px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;background:#fff;padding:6px;border-radius:16px;box-shadow:0 4px 15px #caa5d333}
+button{font:inherit;border:0;border-radius:13px;padding:11px 15px;font-weight:bold;cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-1px);filter:brightness(1.03)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.tab{background:transparent;color:#986c91}.tab.active,.primary{background:linear-gradient(100deg,#ed8fbc,#b5a0e8);color:white}
+.soft{background:#fff0f8;color:#a65389;border:1px solid #f0c8df}
+main{background:#ffffffeb;border:2px solid white;border-radius:24px;padding:clamp(15px,3vw,28px);min-height:520px;box-shadow:0 12px 35px #cba6d633}
+.page{display:none}.page.active{display:block}
+.center{text-align:center}.muted{color:#967e96;line-height:1.8}h1{font-size:clamp(26px,5vw,40px);margin:8px 0}h2{font-size:21px}
+input{font:inherit;min-width:0;width:100%;padding:13px;border:2px solid #f0c9df;border-radius:13px;background:white;color:#654b68}
+.row,.chips,.stats,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input{flex:1}.chips{margin:13px 0}.chip,.stat{background:#fff2f9;border-radius:20px;padding:8px 12px}.stat{border-radius:12px;font-weight:bold}
+.actions{justify-content:center;margin-top:15px}.boards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.board{border:2px solid #f1cfe2;background:#fff;border-radius:17px;padding:6px}.board h3{text-align:center;margin:5px;font-size:14px}
+.scene{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:12px;touch-action:manipulation}.hot{fill:transparent;stroke:transparent;stroke-width:3;cursor:pointer}.hot.found{fill:#58d39a55;stroke:#239d70;stroke-dasharray:5 4}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bar{height:9px;background:#f0e2ef;border-radius:20px;margin:13px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ed8fbc,#b5a0e8);transition:width .2s}
+.feedback{text-align:center;min-height:28px;margin:10px;color:#a05291;font-weight:bold}.rank{display:flex;justify-content:space-between;max-width:470px;margin:8px auto;padding:13px;background:#fff2f9;border-radius:13px}
+.big{font-size:55px}.cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}.mini{background:#fff5fa;border:1px solid #f4d4e5;border-radius:17px;padding:15px;text-align:center}
+footer{text-align:center;color:#a88da8;font-size:12px;margin:16px}
+@media(max-width:600px){.app{padding:9px}.header{align-items:flex-start}.tabs{width:100%;justify-content:space-around}.tab{flex:1;padding:9px 5px;font-size:13px}.boards{gap:6px}.board{padding:3px}.board h3{font-size:11px}.stat{font-size:12px;padding:7px}}
+</style></head>
+<body><div class="app">
+<header class="header"><div class="logo">🎀 وين الاختلاف؟</div>
+<nav class="tabs" aria-label="أقسام اللعبة">
+<button class="tab active" data-page="home">الرئيسية</button>
+<button class="tab" data-page="game">اللعب 🎮</button>
+<button class="tab" data-page="scores">النتائج 🏆</button>
+<button class="tab" data-page="help">طريقة اللعب 💡</button>
+</nav></header>
+<main>
+<section class="page active" id="home">
+<div class="center"><div class="big">🔎🌸</div><h1>عيونك قوية؟ اكتشفي الاختلاف!</h1><p class="muted">لعبة جماعية للصديقات. أضيفوا أسماء اللاعبات، ثم تناوبوا على إيجاد الاختلافات الخمسة في كل جولة.</p></div>
+<h2>👭 اللاعبات</h2><div class="row"><input id="nameInput" maxlength="18" placeholder="اكتبي اسم لاعبة"><button class="soft" id="addBtn">+ إضافة لاعبة</button></div>
+<div class="chips" id="playersList"></div><p class="muted">أضيفوا لاعبتين على الأقل، ويمكن إضافة 8 لاعبات.</p>
+<div class="actions"><button class="primary" id="startBtn">ابدأن اللعب 💗</button></div>
+</section>
+<section class="page" id="game">
+<div class="topline"><div><h2 id="turnName">دور اللاعبة</h2><div class="muted" id="roundName">الجولة 1</div></div><div class="stats"><span class="stat">⭐ <b id="score">0</b></span><span class="stat">🔎 <b id="foundCount">0</b>/5</span><span class="stat">⏱️ <b id="time">60</b></span></div></div>
+<div class="bar"><i id="progress"></i></div>
+<div class="boards"><div class="board"><h3>الصورة الأولى</h3><svg class="scene" id="leftPic" viewBox="0 0 400 300"></svg></div><div class="board"><h3>الصورة الثانية</h3><svg class="scene" id="rightPic" viewBox="0 0 400 300"></svg></div></div>
+<p class="muted center">اضغطي على مكان الاختلاف في أي صورة. عند العثور على الخمسة ينتهي الدور تلقائياً.</p>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="soft" id="hintBtn">💡 تلميح</button><button class="soft" id="skipBtn">تخطي الدور</button><button class="primary" id="finishBtn" disabled>إنهاء الدور</button></div>
+</section>
+<section class="page center" id="scores"><div class="big">🏆</div><h1>لوحة النتائج</h1><p class="muted">ترتيب اللاعبات حسب مجموع النقاط</p><div id="ranking"></div><div class="actions"><button class="primary" id="againBtn">العبن من جديد</button><button class="soft" id="clearBtn">مسح النتائج</button></div></section>
+<section class="page" id="help"><div class="center"><div class="big">💡</div><h1>طريقة اللعب</h1><p class="muted">اللعبة سهلة وممتعة! اتبعن الخطوات التالية:</p></div>
+<div class="cardgrid">
+<div class="mini"><div class="big">1️⃣</div><b>أضيفوا اللاعبات</b><p class="muted">اكتبوا أسماء المشاركات في الصفحة الرئيسية.</p></div>
+<div class="mini"><div class="big">2️⃣</div><b>ابدأن الجولة</b><p class="muted">تظهر صورتان متشابهتان أمام اللاعبة صاحبة الدور.</p></div>
+<div class="mini"><div class="big">3️⃣</div><b>اكتشفن الاختلافات</b><p class="muted">اضغطي على مكان الاختلاف في أي صورة. كل اكتشاف صحيح بنقطة.</p></div>
+<div class="mini"><div class="big">4️⃣</div><b>اعرفن الفائزة</b><p class="muted">بعد انتهاء الأدوار، افتحن صفحة النتائج لمعرفة صاحبة أعلى نقاط.</p></div>
+</div><div class="actions"><button class="primary" id="helpStart">ابدأن اللعب 🎀</button></div></section>
+</main><footer>مشروع التقنية الرقمية • صُنع بحب 💗</footer></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),STORE='difference_game_school_v3';
+let names=[],scores=[],turn=0,round=0,found=new Set(),time=60,timer=null,hint=false,active=false;
+const targets=[
+[{x:325,y:62},{x:72,y:210},{x:195,y:80},{x:295,y:220},{x:130,y:132}],
+[{x:80,y:70},{x:175,y:205},{x:310,y:90},{x:245,y:155},{x:105,y:245}],
+[{x:75,y:85},{x:190,y:220},{x:320,y:160},{x:255,y:75},{x:125,y:180}]
+];
+function persist(){try{localStorage.setItem(STORE,JSON.stringify({names,scores}))}catch(e){}}
+function restore(){try{let v=JSON.parse(localStorage.getItem(STORE)||'{}');if(Array.isArray(v.names))names=v.names.slice(0,8);if(Array.isArray(v.scores))scores=v.scores.slice(0,8)}catch(e){}}
+function safe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='scores')showScores()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
+function showNames(){$('playersList').innerHTML=names.map((n,i)=>`<span class="chip">👑 ${safe(n)} <button class="soft" data-remove="${i}" style="padding:2px 7px">×</button></span>`).join('');document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{if(active)return;names.splice(+b.dataset.remove,1);scores.splice(+b.dataset.remove,1);persist();showNames()})}
+$('addBtn').onclick=()=>{let n=$('nameInput').value.trim();if(!n)return;if(names.length>=8){alert('الحد الأعلى 8 لاعبات');return}if(names.includes(n)){alert('الاسم موجود بالفعل');return}names.push(n);scores.push(0);$('nameInput').value='';persist();showNames()};
+$('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addBtn').click()});
+function background(type){if(type===0)return `<rect width="400" height="300" fill="#f8e0ed"/><rect x="30" y="28" width="118" height="112" rx="8" fill="#bce7f5"/><path d="M89 28V140M30 84H148" stroke="white" stroke-width="7"/><rect x="240" y="40" width="110" height="125" rx="8" fill="#c58d75"/><path d="M250 80H340M250 120H340" stroke="#f5d8ad" stroke-width="7"/><rect x="42" y="195" width="316" height="60" rx="18" fill="#d88ab6"/><ellipse cx="195" cy="214" rx="82" ry="36" fill="#f5b7d7"/><path d="M145 195Q125 135 165 145Q195 125 225 145Q265 135 245 195Z" fill="white"/><circle cx="166" cy="161" r="5"/><circle cx="225" cy="161" r="5"/><path d="M185 174Q195 183 205 174" fill="none" stroke="#75465e" stroke-width="4"/><rect x="270" y="205" width="65" height="38" rx="8" fill="#fff4fb"/>`;
+if(type===1)return `<rect width="400" height="300" fill="#dff5e8"/><circle cx="80" cy="70" r="35" fill="#ffe18a"/><path d="M0 220Q100 170 200 220T400 210V300H0" fill="#9ed6a8"/><path d="M200 300V150" stroke="#4eaa75" stroke-width="13"/><circle cx="200" cy="135" r="35" fill="#f7a7c9"/><circle cx="170" cy="120" r="20" fill="#ffe3a5"/><circle cx="230" cy="120" r="20" fill="#ffe3a5"/><circle cx="200" cy="105" r="20" fill="#ffe3a5"/><circle cx="200" cy="135" r="12" fill="#f2bd4e"/><rect x="35" y="190" width="85" height="70" rx="10" fill="#c9a1e8"/><path d="M35 210H120" stroke="white" stroke-width="6"/><path d="M300 220V130M280 150Q300 110 320 150" stroke="#4b9d6c" stroke-width="9" fill="none"/>`;
+return `<rect width="400" height="300" fill="#ffe8d9"/><rect x="20" y="25" width="360" height="250" rx="15" fill="#fff4e9"/><rect x="45" y="45" width="100" height="85" rx="12" fill="#d4e9f5"/><path d="M45 88H145" stroke="white" stroke-width="6"/><rect x="65" y="190" width="270" height="24" rx="8" fill="#b77a68"/><path d="M95 190Q95 130 150 150Q205 120 220 190" fill="#f3b6d1"/><circle cx="155" cy="142" r="28" fill="white"/><rect x="260" y="145" width="50" height="45" rx="8" fill="#f3a6c7"/><path d="M285 145V115" stroke="#a56a70" stroke-width="7"/><circle cx="285" cy="108" r="18" fill="#ffe08b"/>`}
+const decor=[`<circle cx="325" cy="62" r="17" fill="#f4bd53"/><path d="M325 37V87M300 62H350" stroke="white" stroke-width="5"/>`,`<path d="M52 210Q72 180 92 210Q72 238 52 210" fill="#9b75c9"/>`,`<path d="M195 60L202 76L220 78L207 91L210 109L195 100L180 109L183 91L170 78L188 76Z" fill="#fff1a8"/>`,`<circle cx="295" cy="220" r="17" fill="#83c9aa"/>`,`<path d="M130 112Q145 90 160 112Q145 132 130 112" fill="#f3a2be"/>`];
+function draw(){let t=round%3;[['leftPic',true],['rightPic',false]].forEach(([id,showDecor])=>{let svg=$(id);svg.innerHTML=background(t)+(showDecor?decor.join(''):'');targets[t].forEach((p,i)=>{let r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',p.x-22);r.setAttribute('y',p.y-20);r.setAttribute('width',44);r.setAttribute('height',40);r.setAttribute('rx',9);r.setAttribute('class','hot'+(found.has(i)?' found':''));r.addEventListener('click',()=>hit(i));svg.appendChild(r)})})}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+function hit(i){if(!active||found.has(i))return;found.add(i);scores[turn]++;persist();$('score').textContent=scores[turn];$('foundCount').textContent=found.size;$('progress').style.width=(found.size*20)+'%';$('feedback').textContent='صح عليكِ! اكتشفتي اختلافاً 🎉';draw();if(found.size===5){$('feedback').textContent='ممتاز! لقيتي كل الاختلافات 💗';$('finishBtn').disabled=false;stop()}}
+function beginTurn(){found=new Set();time=60;hint=false;active=true;$('turnName').textContent='دور '+names[turn];$('roundName').textContent='الجولة '+(round+1);$('score').textContent=scores[turn]||0;$('foundCount').textContent='0';$('time').textContent=time;$('progress').style.width='0%';$('feedback').textContent='';$('finishBtn').disabled=true;draw();stop();timer=setInterval(()=>{time--;$('time').textContent=time;if(time<=0){stop();$('feedback').textContent='انتهى الوقت ⏰';$('finishBtn').disabled=false}},1000)}
+function finishTurn(){stop();if(turn<names.length-1)turn++;else{turn=0;round++}if(round>=3){active=false;persist();openPage('scores')}else beginTurn()}
+$('startBtn').onclick=()=>{if(names.length<2){alert('أضيفوا اسم لاعبتين على الأقل أولاً.');return}if(scores.length!==names.length)scores=names.map(()=>0);turn=0;round=0;persist();openPage('game');beginTurn()};
+$('helpStart').onclick=()=>$('startBtn').click();
+$('finishBtn').onclick=finishTurn;$('skipBtn').onclick=()=>{if(confirm('تبين تنهين دورك؟'))finishTurn()};
+$('hintBtn').onclick=()=>{if(hint){$('feedback').textContent='استخدمتِ التلميح في هذا الدور.';return}hint=true;$('feedback').textContent='💡 ركزي على الزينة الصغيرة حول القطة أو الزهور.'};
+function showScores(){let sorted=names.map((n,i)=>({n,s:scores[i]||0})).sort((a,b)=>b.s-a.s);$('ranking').innerHTML=sorted.length?sorted.map((v,i)=>`<div class="rank"><span>${['🥇','🥈','🥉'][i]||'🌸'} ${safe(v.n)}</span><b>${v.s} نقطة</b></div>`).join(''):'<p class="muted">أضيفوا أسماء اللاعبات وابدأن اللعب لتظهر النتائج.</p>'}
+$('againBtn').onclick=()=>{if(names.length<2){openPage('home');return}scores=names.map(()=>0);turn=0;round=0;persist();openPage('game');beginTurn()};
+$('clearBtn').onclick=()=>{if(confirm('مسح جميع الأسماء والنتائج؟')){names=[];scores=[];persist();showNames();showScores();openPage('home')}};
+restore();if(names.length===0){names=['شذى','تالا','لمى','لين'];scores=[0,0,0,0]}if(scores.length!==names.length)scores=names.map(()=>0);showNames();showScores();persist();
+})();
+</script></body></html>

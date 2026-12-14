@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جذورنا - رحلة في أصالة الماضي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --saudi-green: #145338;
+            --saudi-green-dark: #0d3a27;
+            --saudi-green-light: #e8f1ed;
+            --sand-beige: #f6f1e7;
+            --sand-dark: #e6dcc8;
+            --gold: #c59b27;
+            --gold-light: #f3e8c8;
+            --text-dark: #2c241b;
+            --text-muted: #5c5042;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(20, 83, 56, 0.1);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--sand-beige);
+            color: var(--text-dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at 10% 20%, rgba(197, 155, 39, 0.06) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(20, 83, 56, 0.06) 0%, transparent 40%);
+        }
+
+        /* Sadu Geometric Border Pattern */
+        .sadu-border {
+            height: 14px;
+            width: 100%;
+            background-color: var(--saudi-green);
+            background-image: repeating-linear-gradient(
+                45deg,
+                var(--gold) 0px,
+                var(--gold) 6px,
+                transparent 6px,
+                transparent 12px
+            ),
+            repeating-linear-gradient(
+                -45deg,
+                #8b261d 0px,
+                #8b261d 6px,
+                transparent 6px,
+                transparent 12px
+            );
+            border-bottom: 2px solid var(--gold);
+        }
+
+        /* Navigation Header */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--saudi-green);
+            color: var(--gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 2px solid var(--gold);
+        }
+
+        .logo-text h1 {
+            font-family: 'Amiri', serif;
+            font-size: 1.65rem;
+            color: var(--saudi-green);
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1.5px solid transparent;
+            color: var(--text-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--sand-beige);
+            color: var(--saudi-green);
+        }
+
+        .nav-btn.active {
+            background-color: var(--saudi-green);
+            color: var(--white);
+            border-color: var(--saudi-green);
+        }
+
+        /* Main Container */
+        main {
+            flex: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero-card {
+            background: linear-gradient(135deg, var(--saudi-green) 0%, var(--saudi-green-dark) 100%);
+            color: var(--white);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--gold);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(197, 155, 39, 0.2);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 0.35rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-title {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gold-light);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-welcome {
+            max-width: 680px;
+            margin: 0 auto 2rem;
+            font-size: 1.15rem;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 1.25rem 1.75rem;
+            border-radius: 16px;
+            border-right: 4px solid var(--gold);
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 0.9rem 1.8rem;
+            border-radius: 12px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 2px solid var(--gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-primary {
+            background-color: var(--gold);
+            color: var(--saudi-green-dark);
+        }
+
+        .cta-primary:hover {
+            background-color: #d8ad34;
+            transform: translateY(-2px);
+        }
+
+        .cta-secondary {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: var(--white);
+        }
+
+        .cta-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.22);
+            transform: translateY(-2px);
+        }
+
+        .motto-banner {
+            text-align: center;
+            background: var(--white);
+            padding: 1.25rem;
+            border-radius: var(--radius);
+            border: 1px dashed var(--gold);
+            color: var(--saudi-green);
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        /* Section Titles */
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: var(--saudi-green);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Grid Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .heritage-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.75rem 1.5rem;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--saudi-green);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .heritage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(20, 83, 56, 0.16);
+            border-top-color: var(--gold);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: var(--saudi-green-light);
+            color: var(--saudi-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .heritage-card h3 {
+            font-size: 1.3rem;
+            color: var(--saudi-green);
+            margin-bottom: 0.6rem;
+        }
+
+        .heritage-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .read-more {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Modal for Detailed Museum Info */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 58, 39, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--white);
+            max-width: 560px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            border: 2px solid var(--gold);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.2rem;
+            left: 1.2rem;
+            background: var(--sand-beige);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+
+        .modal-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--saudi-green);
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-body {
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .modal-tag {
+            display: inline-block;
+            margin-top: 1rem;
+            background: var(--gold-light);
+            color: var(--text-dark);
+            padding: 0.3rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2.2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--sand-dark);
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--saudi-green);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            background: var(--sand-beige);
+            padding: 1.2rem;
+            border-radius: 12px;
+            border-right: 4px solid var(--saudi-green);
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option-btn {
+            text-align: right;
+            background: var(--white);
+            border: 2px solid var(--sand-dark);
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-dark);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--saudi-green);
+            background: var(--saudi-green-light);
+        }
+
+        .option-btn.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .option-btn.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .feedback-box {
+            display: none;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1.25rem;
+            font-weight: 700;
+        }
+
+        .feedback-box.success {
+            display: block;
+            background: #e8f5e9;
+            color: #1b5e20;
+            border: 1px solid #a5d6a7;
+        }
+
+        .feedback-box.error {
+            display: block;
+            background: #ffebee;
+            color: #b71c1c;
+            border: 1px solid #ef9a9a;
+        }
+
+        .next-btn {
+            background: var(--saudi-green);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 10px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--saudi-green-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 1.5rem 2rem;
+            margin-top: 3rem;
+            border-top: 4px solid var(--gold);
+        }
+
+        .footer-message {
+            font-family: 'Amiri', serif;
+            font-size: 1.45rem;
+            color: var(--gold-light);
+            max-width: 720px;
+            margin: 0 auto 1.25rem;
+        }
+
+        .credits-box {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.75rem 1.75rem;
+            border-radius: 12px;
+            border: 1px solid rgba(197, 155, 39, 0.4);
+            font-size: 0.95rem;
+            color: #e6dcc8;
+        }
+
+        .credits-box strong {
+            color: var(--gold-light);
+        }
+
+        @media (max-width: 640px) {
+            .hero-title { font-size: 2.2rem; }
+            .nav-container { justify-content: center; }
+        }
+
+        /* Refined exhibition styling */
+        :root{--saudi-green:#174b38;--saudi-green-dark:#0b3024;--gold:#c7a45b;--sand-beige:#f7f3eb;--text-dark:#29271f;--shadow:0 18px 48px rgba(25,58,43,.12);--radius:22px}
+        body{background:linear-gradient(180deg,#fbf9f4 0%,#f2ecdf 100%);background-attachment:fixed}
+        .sadu-border{height:10px;background-color:#174b38;border:0;box-shadow:0 2px 8px #00000012}
+        header{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid #e9e1d2}
+        .nav-container{max-width:1180px;padding:1rem 1.5rem}
+        .logo-icon{box-shadow:0 7px 18px #174b3826;border-radius:15px}
+        .logo-text h1{letter-spacing:.2px}
+        .nav-btn{border-radius:999px;padding:.62rem 1.05rem}
+        .nav-btn.active{box-shadow:0 5px 14px #174b382b}
+        main{max-width:1180px;padding:2.5rem 1.5rem 3.5rem}
+        .hero-card{border:1px solid rgba(213,180,105,.85);border-radius:30px;padding:clamp(2.4rem,6vw,4.5rem) 2rem;background:radial-gradient(circle at 12% 15%,#ffffff18 0 2px,transparent 3px),radial-gradient(circle at 85% 80%,#d8b86a20 0 3px,transparent 4px),linear-gradient(135deg,#1c5b42 0%,#103c2c 60%,#092b20 100%);box-shadow:0 24px 55px rgba(13,58,39,.2);isolation:isolate}
+        .hero-card:before,.hero-card:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(220,190,125,.22);border-radius:50%;width:320px;height:320px;pointer-events:none}
+        .hero-card:before{top:-210px;right:-100px}.hero-card:after{bottom:-230px;left:-110px;width:390px;height:390px}
+        .hero-badge{background:#d5b66b20;color:#f5e6bf;border-radius:999px;padding:.48rem 1.25rem;letter-spacing:.2px}
+        .hero-title{font-size:clamp(2.7rem,6vw,4.4rem);text-shadow:0 4px 18px #0003}
+        .hero-subtitle{font-size:clamp(1.05rem,2vw,1.35rem)}
+        .hero-welcome{background:#ffffff10;border:1px solid #ffffff1c;border-right:4px solid #d5b66b;line-height:2;border-radius:18px}
+        .cta-btn{border-radius:999px;padding:.9rem 1.5rem;box-shadow:0 8px 20px #00000018}
+        .cta-btn:hover{transform:translateY(-3px)}
+        .motto-banner{border:1px solid #e6d8b8;border-radius:18px;background:linear-gradient(100deg,#fffdf8,#f1e8d5);color:#745b2b;padding:1.15rem 1.5rem;text-align:center;font-weight:800;box-shadow:0 8px 24px #604a1710}
+        .section-header{margin:0 auto 2rem}
+        .section-header h2{font-family:'Amiri',serif;font-size:2.35rem;color:#174b38}
+        .section-header p{font-size:1.05rem}
+        .cards-grid{gap:1.25rem}
+        .heritage-card{border:1px solid #e8dfcf;border-radius:22px;background:linear-gradient(155deg,#fff 0%,#fffdf8 100%);padding:1.6rem;min-height:225px;box-shadow:0 8px 24px rgba(48,43,31,.055);position:relative;overflow:hidden}
+        .heritage-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#c7a45b,#174b38);opacity:.85}
+        .heritage-card:hover{transform:translateY(-7px);border-color:#c7a45b;box-shadow:0 18px 35px rgba(23,75,56,.13)}
+        .card-icon{width:64px;height:64px;border-radius:19px;background:#edf3ee;border:1px solid #dce8df;display:grid;place-items:center;font-size:2rem;margin-bottom:1.1rem}
+        .heritage-card h3{font-size:1.22rem;color:#174b38;margin-bottom:.45rem}
+        .heritage-card p{font-size:1rem;line-height:1.85}
+        .read-more{color:#96742e;font-weight:800}
+        .modal-overlay{backdrop-filter:blur(7px);background:rgba(8,31,22,.65)}
+        .modal-box{border:1px solid #d7bd82;border-radius:26px;box-shadow:0 25px 70px #0004;padding:2.3rem;background:linear-gradient(145deg,#fff,#fbf7ee)}
+        .modal-icon{background:#edf3ee;border:1px solid #dce8df;border-radius:20px;width:76px;height:76px;display:grid;place-items:center;margin:0 auto 1rem}
+        .modal-title{font-family:'Amiri',serif;color:#174b38;font-size:2rem}
+        .modal-body{font-size:1.08rem;line-height:2.1}
+        .modal-tag{background:#f3ead6;color:#765b25;border-radius:999px;padding:.5rem 1rem}
+        .quiz-container{border:1px solid #e5dac5;border-radius:26px;background:linear-gradient(145deg,#fff,#fbf8f1);box-shadow:var(--shadow);padding:clamp(1.3rem,4vw,2.5rem)}
+        .quiz-progress{color:#174b38;border-bottom:1px solid #eee5d6;padding-bottom:1rem}
+        .question-text{font-size:1.35rem;color:#29271f;line-height:1.9}
+        .option-btn{border:1px solid #e6dfd2;border-radius:15px;background:#fff;padding:1rem 1.15rem;text-align:right}
+        .option-btn:hover:not(:disabled){border-color:#c7a45b;background:#faf6eb}
+        .next-btn{border-radius:999px;background:#174b38;box-shadow:0 8px 18px #174b3826}
+        footer{background:linear-gradient(135deg,#103c2c,#092b20);border-top:4px solid #c7a45b;padding:2.5rem 1rem}
+        .credits-box{border-radius:999px;padding:.8rem 1.4rem}
+        @media(max-width:700px){.nav-container{justify-content:center}.nav-container nav{justify-content:center}.nav-btn{font-size:.86rem;padding:.55rem .8rem}main{padding:1.5rem 1rem 2.5rem}.hero-card{padding:2.4rem 1.1rem}.hero-welcome{padding:1rem}.credits-box{border-radius:16px;line-height:2}.modal-box{margin:1rem;padding:1.5rem}}
+        @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+    </style>
+</head>
+<body>
+    <div class="sadu-border"></div>
+    <header>
+        <div class="nav-container">
+            <div class="logo-area" onclick="showSection('home')">
+                <div class="logo-icon">🌴</div>
+                <div class="logo-text">
+                    <h1>جذورنا</h1>
+                    <span>رحلة في أصالة الماضي</span>
+                </div>
+            </div>
+            <nav>
+                <button class="nav-btn active" id="btn-home" onclick="showSection('home')">الرئيسية</button>
+                <button class="nav-btn" id="btn-heritage" onclick="showSection('heritage')">اكتشف تراثنا</button>
+                <button class="nav-btn" id="btn-regions" onclick="showSection('regions')">مناطق المملكة</button>
+                <button class="nav-btn" id="btn-quiz" onclick="showSection('quiz')">اختبر معلوماتك</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero-card">
+                <div class="hero-badge">متحف سعودي تفاعلي</div>
+                <h2 class="hero-title">جذورنا</h2>
+                <p class="hero-subtitle">رحلة في أصالة الماضي — كل زاوية تحكي حكاية</p>
+                <div class="hero-welcome">
+                    أهلاً بك في رحلة بين كنوز المملكة، اكتشف تراثنا وتعرف على أصالتنا.
+                </div>
+                <div class="hero-actions">
+                    <button class="cta-btn cta-primary" onclick="showSection('heritage')">🏺 اكتشف تراثنا</button>
+                    <button class="cta-btn cta-secondary" onclick="showSection('regions')">🗺️ مناطق المملكة</button>
+                    <button class="cta-btn cta-secondary" onclick="showSection('quiz')">💡 اختبر معلوماتك</button>
+                </div>
+            </div>
+
+            <div class="motto-banner">
+                ✨ هويتنا فخرنا وتراثنا كنزنا — كل زرار يحكي حكاية ✨
+            </div>
+        </section>
+
+        <!-- Heritage Section -->
+        <section id="heritage" class="section">
+            <div class="section-header">
+                <h2>اكتشف تراثنا</h2>
+                <p>اضغط على أي بطاقة لاستكشاف تفاصيل الموروث السعودي الأصيل</p>
+            </div>
+            <div class="cards-grid" id="heritage-grid"></div>
+        </section>
+
+        <!-- Regions Section -->
+        <section id="regions" class="section">
+            <div class="section-header">
+                <h2>مناطق المملكة</h2>
+                <p>اختر المنطقة للتعرف على أشهر معالمها التاريخية وتراثها العريق</p>
+            </div>
+            <div class="cards-grid" id="regions-grid"></div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section">
+            <div class="section-header">
+                <h2>اختبر معلوماتك</h2>
+                <p>تحدَّ نفسك في معلومات عامة عن تراث وحضارة المملكة العربية السعودية</p>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-progress">
+                    <span id="question-counter">السؤال 1 من 4</span>
+                    <span id="score-counter">النتيجة: 0</span>
+                </div>
+                <div class="question-text" id="question-text"></div>
+                <div class="options-list" id="options-list"></div>
+                <div class="feedback-box" id="feedback-box" aria-live="polite"></div>
+                <button class="next-btn" id="next-btn" onclick="nextQuestion()">السؤال التالي ⬅️</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Details Modal -->
+    <div class="modal-overlay" id="detail-modal" onclick="closeModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeModal()">✕</button>
+            <div class="modal-icon" id="modal-icon"></div>
+            <h3 class="modal-title" id="modal-title"></h3>
+            <p class="modal-body" id="modal-body"></p>
+            <span class="modal-tag" id="modal-tag"></span>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footer-message">«تراثنا هويتنا، وتاريخنا فخرنا، فلنحافظ على كنوز أجدادنا وننقلها للأجيال القادمة.»</p>
+        <div class="credits-box">
+            إعداد الطالبات: <strong>ديم - كيان عصام - دانه - ليان</strong> &nbsp;|&nbsp; إشراف: <strong>أ/ آمنه العايدي</strong>
+        </div>
+    </footer>
+
+    <script>
+        const heritageItems = [
+            {
+                icon: "🧶",
+                title: "الحرف اليدوية (مثل السدو)",
+                short: "حياكة الصوف التقليدية بنقوشها الهندسية الأصيلة.",
+                full: "تُعد حياكة السدو من أعرق الحرف اليدوية في المملكة، حيث تنسج النساء خيوط الصوف والوبر بألوان مستوحاة من البيئة الصحراوية لتزيين بيوت الشعر والمجالس بنقوش هندسية ترمز للكرم والأصالة.",
+                tag: "مسجل في قائمة اليونسكو للتراث الثقافي"
+            },
+            {
+                icon: "☕",
+                title: "الضيافة والقهوة السعودية",
+                short: "رمز الكرم والجود في كل بيت ومجلس سعودي.",
+                full: "تُمثل القهوة السعودية عنوان الضيافة والكرم العربي الأصيل، وتُحضّر من البن المحمص مع الهيل والزعفران، وتُقدّم في الدلة والفناجيل وفق عادات وتقاليد متوارثة تعبر عن الترحيب والتقدير للضيف.",
+                tag: "رمز الكرم والضيافة الأصيلة"
+            },
+            {
+                icon: "⚔️",
+                title: "الفنون الشعبية (العرضة)",
+                short: "رقصة الحرب والفخر التي توحد الصفوف وتعبّر عن العزة.",
+                full: "العرضة السعودية هي رقصة وطنية وتراثية عريقة تُؤدى في المناسبات الوطنية والأعياد، يرفع فيها المؤدون السيوف على إيقاع الطبول والأهازيج الحماسية التي تعكس الفخر والوحدة الوطنية.",
+                tag: "فنون أدائية وطنية"
+            },
+            {
+                icon: "👘",
+                title: "الأزياء التقليدية",
+                short: "تنوع فريد يعكس هوية كل منطقة من مناطق المملكة.",
+                full: "تتميز الأزياء التقليدية السعودية بتنوعها وجمال تطريزها، مثل الثوب النجدي والهاشمي للنساء، والثوب والمشلح (البشت) والعقال للرجال، حيث تعبر كل قطعة عن بيئة المنطقة وتاريخها العريق.",
+                tag: "هوية وأناقة متوارثة"
+            }
+        ];
+
+        const regionItems = [
+            {
+                icon: "🏰",
+                title: "المنطقة الوسطى",
+                short: "الدرعية والعمارة النجدية الأصيلة.",
+                full: "تحتضن المنطقة الوسطى حي الطريف التاريخي في الدرعية، مهد الدولة السعودية، وتشتهر بالعمارة النجدية الطينية ذات النقوش المثلثة والأبواب الخشبية المزخرفة وقصر المصمك التاريخي.",
+                tag: "الدرعية والعمارة النجدية"
+            },
+            {
+                icon: "🏛️",
+                title: "المنطقة الغربية",
+                short: "جدة التاريخية (البلد) والرواشين الخشبية.",
+                full: "تتميز المنطقة الغربية بـ جدة التاريخية (البلد) بمبانيها المبنية من الحجر المرجاني ورواشينها الخشبية البديعة، إلى جانب قدسية مكة المكرمة والمدينة المنورة وإرثهما الحضاري الإسلامي العظيم.",
+                tag: "جدة التاريخية"
+            },
+            {
+                icon: "⛰️",
+                title: "المنطقة الجنوبية",
+                short: "موروثها الشعبي الغني والقط العسيري.",
+                full: "تشتهر المنطقة الجنوبية بموروثها الشعبي الفريد وفن «القط العسيري» لتزيين جدران المنازل بالألوان الزاهية، بالإضافة إلى القرى الحجرية المعلقة على قمم الجبال مثل قرية رجال ألمع.",
+                tag: "موروثها الشعبي"
+            },
+            {
+                icon: "🏺",
+                title: "المنطقة الشمالية",
+                short: "آثار وتراث عريق عبر العصور.",
+                full: "تزخر المنطقة الشمالية بالمواقع الأثرية الضاربة في عمق التاريخ مثل العُلا ومدائن صالح (الحِجر)، وقلعة زعبل، ورسوم جبة الصخرية في حائل التي توثق حضارات الإنسان القديم.",
+                tag: "آثار وتراث عريق"
+            }
+        ];
+
+        const quizQuestions = [
+            {
+                question: "ما اسم الحرفة التقليدية التي تعتمد على نسيج الصوف؟",
+                options: ["أ. السدو", "ب. الخوص", "ج. الفخار"],
+                correct: 0,
+                explanation: "السدو هو فن حياكة الصوف التقليدي الشهير في شبه الجزيرة العربية."
+            },
+            {
+                question: "ما المعلم التاريخي الأشهر في المنطقة الوسطى ومهد الدولة السعودية؟",
+                options: ["أ. جدة التاريخية", "ب. الدرعية", "ج. رجال ألمع"],
+                correct: 1,
+                explanation: "الدرعية (وخاصة حي الطريف) هي مهد الدولة السعودية وأبرز معالم العمارة النجدية."
+            },
+            {
+                question: "بماذا تشتهر جدة التاريخية في المنطقة الغربية؟",
+                options: ["أ. البيوت الطينية", "ب. الرواشين الخشبية والحجر المرجاني", "ج. القلاع الجبلية"],
+                correct: 1,
+                explanation: "تشتهر جدة التاريخية (البلد) بمبانيها الحجرية ورواشينها الخشبية المزخرفة."
+            },
+            {
+                question: "ما اسم الفن الشعبي التقليدي لتزيين جدران المنازل في المنطقة الجنوبية؟",
+                options: ["أ. القط العسيري", "ب. العرضة", "ج. السدو"],
+                correct: 0,
+                explanation: "القط العسيري هو فن نقش وتلوين الجدران الداخلية للمنازل في منطقة عسير."
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+        let answered = false;
+
+        function renderCards() {
+            const hGrid = document.getElementById('heritage-grid');
+            hGrid.innerHTML = heritageItems.map((item, idx) => `
+                <div class="heritage-card" role="button" tabindex="0" onclick="openModal('heritage', ${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){openModal('heritage', ${idx});event.preventDefault();}">
+                    <div>
+                        <div class="card-icon">${item.icon}</div>
+                        <h3>${item.title}</h3>
+                        <p>${item.short}</p>
+                    </div>
+                    <span class="read-more">اضغط للتفاصيل ⬅️</span>
+                </div>
+            `).join('');
+
+            const rGrid = document.getElementById('regions-grid');
+            rGrid.innerHTML = regionItems.map((item, idx) => `
+                <div class="heritage-card" role="button" tabindex="0" onclick="openModal('region', ${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){openModal('region', ${idx});event.preventDefault();}">
+                    <div>
+                        <div class="card-icon">${item.icon}</div>
+                        <h3>${item.title}</h3>
+                        <p>${item.short}</p>
+                    </div>
+                    <span class="read-more">اكتشف المعالم ⬅️</span>
+                </div>
+            `).join('');
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.getElementById('btn-' + sectionId).classList.add('active');
+        }
+
+        function openModal(type, index) {
+            const item = type === 'heritage' ? heritageItems[index] : regionItems[index];
+            document.getElementById('modal-icon').textContent = item.icon;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-body').textContent = item.full;
+            document.getElementById('modal-tag').textContent = item.tag;
+            document.getElementById('detail-modal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('detail-modal').classList.remove('open');
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const q = quizQuestions[currentQ];
+            document.getElementById('question-counter').textContent = `السؤال ${currentQ + 1} من ${quizQuestions.length}`;
+            document.getElementById('score-counter').textContent = `النتيجة: ${score}`;
+            document.getElementById('question-text').textContent = q.question;
+            
+            const feedback = document.getElementById('feedback-box');
+            feedback.className = 'feedback-box';
+            feedback.textContent = '';
+            document.getElementById('next-btn').style.display = 'none';
+
+            const optionsList = document.getElementById('options-list');
+            optionsList.innerHTML = q.options.map((opt, idx) => `
+                <button class="option-btn" onclick="checkAnswer(${idx}, this)">${opt}</button>
+            `).join('');
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            if (answered) return;
+            answered = true;
+
+            const q = quizQuestions[currentQ];
+            const buttons = document.querySelectorAll('.option-btn');
+            const feedback = document.getElementById('feedback-box');
+
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === q.correct) {
+                score++;
+                btnElement.classList.add('correct');
+                feedback.className = 'feedback-box success';
+                feedback.textContent = `✅ إجابة صحيحة! أحسنتِ — ${q.explanation}`;
+            } else {
+                btnElement.classList.add('wrong');
+                buttons[q.correct].classList.add('correct');
+                feedback.className = 'feedback-box error';
+                feedback.textContent = `❌ إجابة غير صحيحة. الإجابة الصحيحة هي: ${q.options[q.correct]} — ${q.explanation}`;
+            }
+
+            document.getElementById('score-counter').textContent = `النتيجة: ${score}`;
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = currentQ < quizQuestions.length - 1 ? "السؤال التالي ⬅️" : "إعادة الاختبار 🔄";
+            nextBtn.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            if (currentQ < quizQuestions.length - 1) {
+                currentQ++;
+            } else {
+                currentQ = 0;
+                score = 0;
+            }
+            loadQuestion();
+        }
+
+        renderCards();
+        loadQuestion();
+    </script>
+</body>
+</html>
