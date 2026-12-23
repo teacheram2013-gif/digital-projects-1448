@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيلسان للعطور | دار العطور الشرقية والفرنسية الفاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #050f0b;
+      --bg-emerald: #091e15;
+      --bg-emerald-soft: #0f2d20;
+      --bg-card: rgba(11, 33, 24, 0.92);
+      --gold: #d4af37;
+      --gold-light: #f3dc8d;
+      --gold-dark: #9a781b;
+      --text-main: #f7f4eb;
+      --text-muted: #b7c6be;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --shadow-gold: 0 12px 32px rgba(212, 175, 55, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: radial-gradient(circle at top right, #113827 0%, var(--bg-obsidian) 58%, #030906 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif-title {
+      font-family: 'Amiri', serif;
+      letter-spacing: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .top-announcement {
+      background: linear-gradient(90deg, #071911 0%, #143b2a 50%, #071911 100%);
+      border-bottom: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      padding: 8px 14px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .top-announcement span.gold-badge {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin: 0 4px;
+      display: inline-block;
+    }
+
+    header.main-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 18, 13, 0.9);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      padding: 2px;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: #071a12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-name {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .brand-tagline {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(15, 45, 32, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .icon-pill-btn:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    .icon-pill-btn.cart-pill {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #06130d;
+      border-color: var(--gold-light);
+    }
+
+    .count-chip {
+      background: #06130d;
+      color: var(--gold-light);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .cart-pill .count-chip {
+      background: #06130d;
+      color: var(--gold);
+    }
+
+    .screens-nav-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0 12px;
+      scrollbar-width: none;
+    }
+
+    .screens-nav-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .screen-tab-btn {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(10, 29, 21, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .screen-tab-btn:hover {
+      color: var(--gold-light);
+      border-color: var(--border-gold);
+    }
+
+    .screen-tab-btn.active {
+      background: linear-gradient(135deg, var(--gold) 0%, #b89226 100%);
+      color: #06130d;
+      border-color: var(--gold-light);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
+    }
+
+    .screen-view {
+      display: none;
+      padding-top: 22px;
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    .screen-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .luxury-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      color: var(--gold-light);
+      line-height: 1.25;
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #06130d;
+      font-weight: 800;
+      padding: 11px 20px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      background: rgba(10, 31, 22, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    .welcome-banner {
+      background: linear-gradient(125deg, rgba(18, 56, 39, 0.95) 0%, rgba(7, 23, 16, 0.96) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-box {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 22px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(15, 45, 32, 0.95) 0%, rgba(6, 18, 13, 0.98) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 28px 24px;
+      margin-bottom: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-box::before {
+      content: '';
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, transparent 70%);
+      top: -70px;
+      left: -70px;
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-size: 2.35rem;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+      max-width: 580px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .featured-showcase-card {
+      background: rgba(6, 19, 13, 0.88);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .perfume-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .perfume-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .perfume-visual-stage {
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.14) 0%, rgba(5, 16, 11, 0.92) 72%);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 165px;
+    }
+
+    .fav-toggle-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(6, 18, 13, 0.85);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .perfume-cat-tag {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .perfume-name {
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .perfume-notes {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .perfume-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(212, 175, 55, 0.14);
+    }
+
+    .perfume-price {
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 1rem;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(11, 33, 24, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .filter-pill.active {
+      background: var(--gold);
+      color: #06130d;
+      border-color: var(--gold-light);
+    }
+
+    .luxury-input, .luxury-select, .luxury-textarea {
+      width: 100%;
+      background: #06150f;
+      border: 1px solid var(--border-gold);
+      border-radius: 13px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .luxury-input:focus, .luxury-select:focus, .luxury-textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .size-btn {
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: #06150f;
+      border: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .size-btn.active {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #06130d;
+      border-color: var(--gold-light);
+    }
+
+    .pyramid-box {
+      background: #06150f;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .color-swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .color-swatch.active {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.35);
+      transform: scale(1.08);
+    }
+
+    .note-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #06150f;
+      border: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .note-chip.active {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #06150f;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 16px;
+      padding: 12px 14px;
+      flex-wrap: wrap;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0c261b;
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 4px 8px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(5, 17, 12, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-gold);
+      padding: 6px 4px;
+    }
+
+    .mobile-bottom-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      padding: 4px 2px;
+      border-radius: 10px;
+    }
+
+    .mobile-bottom-btn.active {
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      font-weight: 700;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0c291d;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(5px);
+      z-index: 70;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .tracking-timeline {
+      position: relative;
+      padding-right: 28px;
+      margin: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tracking-timeline::before {
+      content: '';
+      position: absolute;
+      right: 9px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: rgba(212, 175, 55, 0.28);
+    }
+
+    .track-step {
+      position: relative;
+      background: #06150f;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .track-step.done {
+      border-color: rgba(110, 231, 183, 0.35);
+    }
+
+    .track-step.current {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(6, 21, 15, 0.96));
+      border-color: var(--gold);
+    }
+
+    .track-dot {
+      position: absolute;
+      right: -26px;
+      top: 16px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0c261b;
+      border: 2px solid var(--text-muted);
+    }
+
+    .track-step.done .track-dot {
+      background: #10b981;
+      border-color: #6ee7b7;
+    }
+
+    .track-step.current .track-dot {
+      background: var(--gold);
+      border-color: #fff;
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.28);
+    }
+
+    .live-route-card {
+      background: linear-gradient(135deg, #05110c 0%, #0e2e20 100%);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 980px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .grid-4, .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero-title {
+        font-size: 1.85rem;
+      }
+      .mobile-bottom-bar {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-announcement">
+    شحن مجاني للطلبات فوق 399 ر.س • استخدم كود الخصم <span class="gold-badge">BILSAN10</span> لخصم 10% على عطور بيلسان الفاخرة
+  </div>
+
+  <header class="main-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand-box" onclick="switchScreen('home')">
+          <div class="brand-logo-wrap">
+            <div class="brand-logo-inner">
+              <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect x="14" y="3" width="8" height="4" rx="1.5" fill="#f3dc8d" />
+                <rect x="12" y="7" width="12" height="4" rx="2" fill="#d4af37" />
+                <path d="M9 15C9 12.7909 10.7909 11 13 11H23C25.2091 11 27 12.7909 27 15V29C27 31.2091 25.2091 33 23 33H13C10.7909 33 9 31.2091 9 29V15Z" fill="#0d3323" stroke="#d4af37" stroke-width="2" />
+                <rect x="12" y="18" width="12" height="9" rx="2" fill="#d4af37" fill-opacity="0.22" stroke="#f3dc8d" stroke-width="1" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="brand-name">بيلسان للعطور</div>
+            <div class="brand-tagline">دار العطور الشرقية والفرنسية الفاخرة</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-pill-btn" onclick="shareStoreLink()" title="مشاركة الرابط">
+            <span>🔗</span>
+            <span>مشاركة الرابط</span>
+          </button>
+          <button class="icon-pill-btn" onclick="switchScreen('wishlist')" title="المفضلة">
+            <span>❤️</span>
+            <span id="header-fav-count" class="count-chip">0</span>
+          </button>
+          <button class="icon-pill-btn cart-pill" onclick="switchScreen('cart')" title="سلة المشتريات">
+            <span>🛒</span>
+            <span>السلة</span>
+            <span id="header-cart-count" class="count-chip">0</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="screens-nav-bar" aria-label="واجهات التطبيق الثمانية">
+        <button class="screen-tab-btn active" data-screen="home" onclick="switchScreen('home')"><span>1. 🏠 الرئيسية</span></button>
+        <button class="screen-tab-btn" data-screen="catalog" onclick="switchScreen('catalog')"><span>2. 🏪 المتجر والكتالوج</span></button>
+        <button class="screen-tab-btn" data-screen="detail" onclick="switchScreen('detail')"><span>3. 🧪 تفاصيل العطر</span></button>
+        <button class="screen-tab-btn" data-screen="quiz" onclick="switchScreen('quiz')"><span>4. ✨ مستشار العطور</span></button>
+        <button class="screen-tab-btn" data-screen="custom" onclick="switchScreen('custom')"><span>5. 🎨 صمّم عطرك</span></button>
+        <button class="screen-tab-btn" data-screen="wishlist" onclick="switchScreen('wishlist')"><span>6. ❤️ المفضلة</span></button>
+        <button class="screen-tab-btn" data-screen="cart" onclick="switchScreen('cart')"><span>7. 🛒 سلة المشتريات</span></button>
+        <button class="screen-tab-btn" data-screen="contact" onclick="switchScreen('contact')"><span>8. 📞 تواصل معنا</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. الواجهة الرئيسية -->
+    <section id="screen-home" class="screen-view active">
+      <div class="welcome-banner">
+        <div>
+          <span class="section-tag">مرحباً بك في بيلسان</span>
+          <h2 class="serif-title" style="font-size: 1.5rem; color: var(--gold-light);">أهلاً وسهلاً بزائرنا الكريم في عالم بيلسان للعطور</h2>
+          <p class="section-subtitle">اكتشف توليفاتنا المختارة من العود المعتق، الورد الطائفي، المسك الأبيض، والعطور الفرنسية الفاخرة.</p>
+        </div>
+        <button class="btn-gold" onclick="switchScreen('catalog')">تصفح العطور الآن ←</button>
+      </div>
+
+      <div class="hero-box">
+        <div>
+          <span class="section-tag">👑 الإصدار الملكي الحصري 2026</span>
+          <h1 class="hero-title">عبق يروي حكاية <span>الفخامة الأصيلة</span></h1>
+          <p class="hero-desc">
+            في <strong>بيلسان للعطور</strong> نبتكر بصمتك العطرية الخاصة بمزج دهن العود الكمبودي المعتق مع الزعفران الأحمر والورد الطائفي بثبات يدوم طويلاً وحضور يليق بمناسباتك المميزة.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn-gold" onclick="switchScreen('catalog')">تسوق المجموعة الكاملة</button>
+            <button class="btn-outline" onclick="switchScreen('quiz')">✨ اكتشف عطرك المثالي</button>
+            <button class="btn-outline" onclick="switchScreen('custom')">🎨 صمّم عطرك الخاص</button>
+          </div>
+        </div>
+
+        <div class="featured-showcase-card">
+          <div style="font-size: 0.78rem; color: var(--gold); font-weight: 800; margin-bottom: 6px;">الأكثر طلباً في بيلسان</div>
+          <div id="hero-featured-svg" style="display: flex; justify-content: center; margin: 6px 0;"></div>
+          <h3 class="serif-title" style="font-size: 1.5rem; color: #fff;">بيلسان الملكي</h3>
+          <p style="font-size: 0.82rem; color: var(--gold-light); margin-bottom: 12px;">عود كمبودي معتق • زعفران أحمر • عنبر ملكي</p>
+          <div style="display: flex; align-items: center; justify-content: space-between; background: #071a12; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border-gold);">
+            <span style="font-weight: 800; font-size: 1.1rem; color: var(--gold);">480 ر.س</span>
+            <button class="btn-gold" style="padding: 7px 14px; font-size: 0.82rem;" onclick="viewPerfumeDetail(1)">استعراض العطر</button>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div style="margin-bottom: 26px;">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">مختارات بيلسان</span>
+            <h2 class="section-title">صور عطور مميزة</h2>
+          </div>
+          <button class="btn-outline" style="padding: 7px 14px; font-size: 0.82rem;" onclick="switchScreen('catalog')">عرض الكتالوج الكامل</button>
+        </div>
+        <div id="home-featured-gallery" class="grid-4"></div>
+      </div>
+
+      <div>
+        <div class="section-header">
+          <div>
+            <span class="section-tag">الأعلى مبيعاً</span>
+            <h2 class="section-title">عطور نالت إعجاب عملائنا</h2>
+          </div>
+        </div>
+        <div id="home-bestsellers" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 2. المتجر والكتالوج -->
+    <section id="screen-catalog" class="screen-view">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">تشكيلة بيلسان المتكاملة</span>
+          <h2 class="section-title">المتجر والكتالوج</h2>
+          <p class="section-subtitle">تصفح جميع عطور بيلسان الشرقية والفرنسية والعود والمسك ومجموعات الهدايا</p>
+        </div>
+      </div>
+
+      <div class="luxury-card" style="margin-bottom: 20px;">
+        <div class="filter-toolbar">
+          <div id="catalog-category-pills" class="filter-pills"></div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <input id="catalog-search-input" class="luxury-input" style="width: 220px;" type="text" placeholder="ابحث باسم العطر أو المكونات..." oninput="renderCatalogScreen()" />
+            <select id="catalog-sort-select" class="luxury-select" style="width: 175px;" onchange="renderCatalogScreen()">
+              <option value="featured">الترتيب: المميز</option>
+              <option value="price-asc">السعر: من الأقل للأعلى</option>
+              <option value="price-desc">السعر: من الأعلى للأقل</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="grid-3"></div>
+    </section>
+
+    <!-- 3. تفاصيل العطر -->
+    <section id="screen-detail" class="screen-view">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">الهرم العطري والمواصفات</span>
+          <h2 class="section-title">تفاصيل العطر</h2>
+        </div>
+        <button class="btn-outline" onclick="switchScreen('catalog')">← العودة للمتجر</button>
+      </div>
+      <div id="detail-content-box" class="luxury-card"></div>
+    </section>
+
+    <!-- 4. مستشار العطور الذكي -->
+    <section id="screen-quiz" class="screen-view">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">ترشيح مخصص</span>
+          <h2 class="section-title">مستشار العطور الذكي</h2>
+          <p class="section-subtitle">أجب عن 4 أسئلة سريعة ليرشح لك خبراء بيلسان العطر الأنسب لذوقك ومناسبتك</p>
+        </div>
+      </div>
+      <div id="quiz-container" class="luxury-card"></div>
+    </section>
+
+    <!-- 5. صمّم عطرك الخاص -->
+    <section id="screen-custom" class="screen-view">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">مختبر بيلسان الخاص</span>
+          <h2 class="section-title">صمّم عطرك الخاص</h2>
+          <p class="section-subtitle">اختر لون الزجاجة، امزج حتى 3 نوتات عطرية، واكتب النقش الخاص بك</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="luxury-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+          <span class="section-tag">معاينة الزجاجة المباشرة</span>
+          <div id="custom-bottle-preview" style="margin: 14px 0;"></div>
+          <h3 id="custom-preview-title" class="serif-title" style="font-size: 1.5rem; color: var(--gold-light);">إصدار خاص</h3>
+          <p id="custom-preview-notes" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">عود كمبودي • ورد طائفي</p>
+          <div style="font-size: 1.25rem; font-weight: 800; color: var(--gold); margin-bottom: 14px;">السعر: <span id="custom-price-label">430</span> ر.س</div>
+          <button class="btn-gold" onclick="addCustomPerfumeToCart()">🛒 أضف عطرك المصمم للسلة</button>
+        </div>
+
+        <div class="luxury-card" style="display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <label style="display: block; font-weight: 700; color: var(--gold-light); margin-bottom: 8px;">1. اختر لون الزجاجة:</label>
+            <div id="custom-color-swatches" style="display: flex; gap: 10px; flex-wrap: wrap;"></div>
+          </div>
+
+          <div>
+            <label style="display: block; font-weight: 700; color: var(--gold-light); margin-bottom: 8px;">2. اختر حتى 3 نوتات عطرية:</label>
+            <div id="custom-notes-chips" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+          </div>
+
+          <div>
+            <label for="custom-engraving-input" style="display: block; font-weight: 700; color: var(--gold-light); margin-bottom: 8px;">3. النقش المكتوب على الزجاجة:</label>
+            <input id="custom-engraving-input" class="luxury-input" type="text" maxlength="24" value="إصدار خاص" oninput="updateCustomBuilder()" placeholder="اكتب اسمك أو عبارة إهداء..." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. المفضلة -->
+    <section id="screen-wishlist" class="screen-view">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">قائمتك المختارة</span>
+          <h2 class="section-title">المفضلة</h2>
+          <p class="section-subtitle">العطور التي حفظتها للرجوع إليها أو إضافتها للسلة في أي وقت</p>
+        </div>
+        <button class="btn-outline" onclick="switchScreen('catalog')">تصفح المزيد من العطور</button>
+      </div>
+      <div id="wishlist-container"></div>
+    </section>
+
+    <!-- 7. سلة المشتريات -->
+    <section id="screen-cart" class="screen-view">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">طلباتك وجاهزية الشحن</span>
+          <h2 class="section-title">سلة المشتريات</h2>
+          <p class="section-subtitle">استعرض العطور المختارة، تحكم بالكمية، وراجع المجموع وإتمام الطلب</p>
+        </div>
+      </div>
+      <div id="cart-container"></div>
+    </section>
+
+    <!-- 8. تواصل معنا -->
+    <section id="screen-contact" class="screen-view">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">دار بيلسان للعطور</span>
+          <h2 class="section-title">تواصل معنا</h2>
+          <p class="section-subtitle">نبذة عن بيلسان للعطور، وسائل التواصل المباشرة، ومعلومات المتجر وفروعه</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <div class="luxury-card">
+          <span class="section-tag">نبذة عن بيلسان للعطور</span>
+          <h3 class="serif-title" style="font-size: 1.55rem; color: var(--gold-light); margin-bottom: 8px;">قصة دار بيلسان للعطور</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
+            تأسست <strong>بيلسان للعطور</strong> لتجمع بين أصالة العود الشرقي والورد الطائفي واللمسة الفرنسية العصرية، مع حرص كامل على الجودة والثبات والتغليف الفاخر الذي يليق بعملائنا في كافة مناطق المملكة.
+          </p>
+          <div class="pyramid-box" style="margin-bottom: 12px;">
+            <strong style="color: var(--gold); display: block; margin-bottom: 6px;">معلومات المتجر:</strong>
+            <div style="font-size: 0.85rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px;">
+              <span>• اسم العلامة: بيلسان للعطور (Bilsan Perfumes)</span>
+              <span>• السجل التجاري: 1010884521</span>
+              <span>• الرقم الضريبي: 310984726100003</span>
+              <span>• ساعات العمل: يومياً من 9:00 صباحاً حتى 11:30 مساءً</span>
+              <span>• الفروع: الرياض • بريدة • جدة • الدمام</span>
+            </div>
+          </div>
+          <div class="pyramid-box">
+            <strong style="color: var(--gold); display: block; margin-bottom: 6px;">وسائل التواصل:</strong>
+            <div style="font-size: 0.85rem; color: var(--gold-light); display: flex; flex-direction: column; gap: 4px;">
+              <span>📱 واتساب خدمة العملاء: +966 55 000 8420</span>
+              <span>✉️ البريد الإلكتروني: care@bilsan-perfumes.sa</span>
+              <span>📷 إنستغرام وسناب شات: @bilsan.perfumes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="luxury-card">
+          <span class="section-tag">راسلنا مباشرة</span>
+          <h3 class="serif-title" style="font-size: 1.55rem; color: var(--gold-light); margin-bottom: 10px;">إرسال رسالة لفريق بيلسان</h3>
+          <form onsubmit="sendContactMessage(event)" style="display: flex; flex-direction: column; gap: 12px;">
+            <input id="contact-name" class="luxury-input" type="text" required placeholder="الاسم الكامل" />
+            <input id="contact-phone" class="luxury-input" type="tel" required placeholder="رقم الجوال أو البريد الإلكتروني" />
+            <select id="contact-topic" class="luxury-select">
+              <option value="استفسار عن عطر">استفسار عن عطر أو هدية</option>
+              <option value="طلب خاص">تصميم عطر خاص أو كميات</option>
+            </select>
+            <textarea id="contact-msg" class="luxury-textarea" rows="4" required placeholder="اكتب رسالتك هنا..."></textarea>
+            <button type="submit" class="btn-gold">إرسال الرسالة الآن</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-bottom-bar" aria-label="تنقل الجوال">
+    <button class="mobile-bottom-btn active" data-mscreen="home" onclick="switchScreen('home')"><span>🏠</span><span>الرئيسية</span></button>
+    <button class="mobile-bottom-btn" data-mscreen="catalog" onclick="switchScreen('catalog')"><span>🏪</span><span>المتجر</span></button>
+    <button class="mobile-bottom-btn" data-mscreen="custom" onclick="switchScreen('custom')"><span>🎨</span><span>صمم عطرك</span></button>
+    <button class="mobile-bottom-btn" data-mscreen="cart" onclick="switchScreen('cart')"><span>🛒</span><span>السلة</span></button>
+  </nav>
+
+  <div id="toast-box" class="toast-box"></div>
+
+  <div id="order-modal" class="modal-backdrop">
+    <div class="luxury-card" style="max-width: 430px; width: 100%; text-align: center; border-color: var(--gold);">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">🎉</div>
+      <h3 class="serif-title" style="font-size: 1.75rem; color: var(--gold); margin-bottom: 8px;">تم تأكيد طلبك بنجاح!</h3>
+      <p id="order-modal-msg" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;"></p>
+      <div class="pyramid-box" style="margin-bottom: 14px;">
+        رقم الطلب: <strong id="order-modal-id" style="color: var(--gold);">#BLS-2026</strong>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button class="btn-outline" style="width: 100%;" onclick="closeOrderModal()">العودة للواجهة الرئيسية</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <script>
+    const PERFUMES_DATA = [
+      {
+        id: 1,
+        name: 'بيلسان الملكي',
+        category: 'عطور شرقية',
+        price: 480,
+        badge: 'الأكثر مبيعاً',
+        color: '#0e3324',
+        accent: '#d4af37',
+        shortNotes: 'عود كمبودي معتق • زعفران أحمر • عنبر ملكي',
+        top: 'زعفران إيراني فاخر، هيل أخضر، لمسة برغموت',
+        heart: 'ورد طائفي، دهن عود كمبودي معتق',
+        base: 'عنبر ملكي، خشب الصندل، مسك أبيض',
+        description: 'تحفة عطرية شرقية فاخرة تمنحك حضوراً مهيباً وثباتاً يدوم طويلاً في المناسبات والسهرات.'
+      },
+      {
+        id: 2,
+        name: 'ليالي الورد الطائفي',
+        category: 'عطور شرقية',
+        price: 390,
+        badge: 'مميز',
+        color: '#28101c',
+        accent: '#f0b8c8',
+        shortNotes: 'ورد طائفي • مسك ناعم • أخشاب دافئة',
+        top: 'توت أحمر، زهرة البيلسان، ليمون منعش',
+        heart: 'ورد طائفي مقطر، ياسمين أبيض، فلفل وردي',
+        base: 'مسك أبيض، عنبر دافئ، فانيليا ناعمة',
+        description: 'تناغم آسر بين رقة الورد الطائفي ونعومة المسك لإطلالة أنثوية وشرقية راقية.'
+      },
+      {
+        id: 3,
+        name: 'نسيم غراس الفرنسي',
+        category: 'عطور فرنسية',
+        price: 360,
+        badge: 'جديد',
+        color: '#112938',
+        accent: '#8cd3f5',
+        shortNotes: 'برغموت • زهور بيضاء • أرز ونجيل الهند',
+        top: 'برغموت إيطالي، زهر البرتقال، كمثرى',
+        heart: 'سوسن فرنسي، ياسمين سامباك، فاوانيا',
+        base: 'خشب الأرز، نجيل الهند، مسك نظيف',
+        description: 'عطر فرنسي أنيق يجمع بين الانتعاش الصباحي والعمق الخشبي المتوازن للاستخدام اليومي.'
+      },
+      {
+        id: 4,
+        name: 'هيبة العود الأزرق',
+        category: 'عود وبخور',
+        price: 560,
+        badge: 'إصدار نادر',
+        color: '#0b2239',
+        accent: '#d4af37',
+        shortNotes: 'عود أزرق • لبان عماني • جلد فاخر',
+        top: 'لبان حوجري، فلفل أسود، زعفران',
+        heart: 'عود أزرق معتق، بخور مدخن، ورد دمشقي',
+        base: 'جلد فاخر، عنبر رمادي، باتشولي',
+        description: 'حضور دخاني شرقي أصيل لعشاق العود النادر والجاذبية القوية.'
+      },
+      {
+        id: 5,
+        name: 'سحابة مسك بيلسان',
+        category: 'مسك وعنبر',
+        price: 320,
+        badge: 'الأكثر طلباً',
+        color: '#182b23',
+        accent: '#f3dc8d',
+        shortNotes: 'مسك أبيض نقي • عنبر ذهبي • زهر القطن',
+        top: 'زهر القطن، لوز ناعم، حمضيات خفيفة',
+        heart: 'مسك أبيض نقي، زهرة السوسن، عنبر فاتح',
+        base: 'عنبر ذهبي، خشب الصندل الكريمي، مسك',
+        description: 'رائحة نقية ناعمة تمنح إحساساً بالانتعاش والصفاء يدوم لساعات طويلة.'
+      },
+      {
+        id: 6,
+        name: 'صندوق بيلسان للهدايا (3 × 50 مل)',
+        category: 'مجموعات هدايا',
+        price: 790,
+        badge: 'هدية فاخرة',
+        color: '#133325',
+        accent: '#d4af37',
+        shortNotes: 'بيلسان الملكي • ليالي الورد • نسيم غراس',
+        top: 'تشكيلة مختارة من أنقى المكونات الشرقية والفرنسية',
+        heart: 'ثلاث عبوات فاخرة في علبة إهداء مخملية',
+        base: 'ثبات عالي وتغليف جاهز للإهداء الفوري',
+        description: 'مجموعة إهداء متكاملة تضم ثلاثة من أشهر عطور بيلسان في صندوق فاخر جاهز للإهداء.'
+      }
+    ];
+
+    const CATEGORIES = ['الكل', 'عطور شرقية', 'عطور فرنسية', 'عود وبخور', 'مسك وعنبر', 'مجموعات هدايا'];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'ما هو الطابع العطري الأقرب لذوقك؟',
+        options: [
+          { label: 'شرقي أصيل (عود وورد وزعفران)', perfumeId: 1 },
+          { label: 'فرنسي أنيق ومنعش', perfumeId: 3 },
+          { label: 'ناعم ونقي (مسك وعنبر)', perfumeId: 5 }
+        ]
+      },
+      {
+        q: 'متى تفضل استخدام العطر غالباً؟',
+        options: [
+          { label: 'المناسبات الخاصة والسهرات', perfumeId: 4 },
+          { label: 'العمل واللقاءات اليومية', perfumeId: 3 },
+          { label: 'الإهداء والمناسبات السعيدة', perfumeId: 6 }
+        ]
+      },
+      {
+        q: 'أي نوتة تجذبك أكثر عند شم العطر؟',
+        options: [
+          { label: 'الورد الطائفي واللمسات الزهرية', perfumeId: 2 },
+          { label: 'العود والخشب والبخور', perfumeId: 1 },
+          { label: 'المسك الأبيض والعنبر الدافئ', perfumeId: 5 }
+        ]
+      },
+      {
+        q: 'ما درجة الفوحان والثبات التي تفضلها؟',
+        options: [
+          { label: 'فوحان قوي وثبات طويل جداً', perfumeId: 4 },
+          { label: 'فوحان متوازن وأنيق طوال اليوم', perfumeId: 2 },
+          { label: 'هدوء راقٍ يدوم بقربك', perfumeId: 5 }
+        ]
+      }
+    ];
+
+    const CUSTOM_COLORS = [
+      { label: 'زمردي ملكي', hex: '#0b291d', accent: '#d4af37' },
+      { label: 'أسود ليلي', hex: '#090d0b', accent: '#f3dc8d' },
+      { label: 'عنابي فاخر', hex: '#2b0e18', accent: '#f0b8c8' },
+      { label: 'أزرق داكن', hex: '#0d2238', accent: '#8cd3f5' }
+    ];
+
+    const CUSTOM_NOTES = ['عود كمبودي', 'ورد طائفي', 'مسك أبيض', 'عنبر ملكي', 'زعفران', 'برغموت فرنسي'];
+
+    const DEFAULT_CUSTOMER_ORDERS = [
+      {
+        orderId: 'BLS-1048',
+        customerName: 'عبدالعزيز السبيعي',
+        phone: '0554128930',
+        city: 'الرياض',
+        district: 'حي الياسمين - طريق الملك عبدالعزيز',
+        currentLocation: 'الرياض - مع مندوب التوصيل (بالقرب من حي الياسمين)',
+        courierName: 'أحمد العتيبي (توصيل بيلسان السريع)',
+        eta: 'اليوم خلال 20 دقيقة',
+        statusBadge: 'خرجت للتوصيل مع المندوب 🛵',
+        stageIndex: 4,
+        orderDate: 'اليوم - 04:15 م',
+        total: 870,
+        items: [
+          { name: 'بيلسان الملكي (100 مل)', qty: 1, price: 480 },
+          { name: 'ليالي الورد الطائفي (100 مل)', qty: 1, price: 390 }
+        ],
+        steps: [
+          { title: 'تم استلام الطلب وتأكيده', place: 'دار بيلسان - الرياض', time: '04:15 م', desc: 'تم اعتماد الطلب وإصدار بوليصة الشحن.' },
+          { title: 'تجهيز وتغليف العطور', place: 'معمل التغليف - الرياض', time: '04:45 م', desc: 'تم تجهيز العطور وتغليفها بعناية.' },
+          { title: 'تم تسليم الشحنة للناقل', place: 'مستودع الشحن - الرياض', time: '05:30 م', desc: 'انطلقت الشحنة لمركز التوزيع.' },
+          { title: 'وصلت مركز التوزيع المحلي', place: 'مركز فرز شمال الرياض', time: '06:50 م', desc: 'تم فرز الشحنة وتعيين المندوب.' },
+          { title: 'خرجت للتوصيل (الموقع الحالي)', place: 'الرياض - حي الياسمين', time: 'الآن', desc: 'المندوب في طريقه لتسليم الطلبية.' },
+          { title: 'تم التسليم للعميل', place: 'عنوان العميل - الرياض', time: 'قريباً', desc: 'بانتظار إتمام التسليم.' }
+        ]
+      },
+      {
+        orderId: 'BLS-1045',
+        customerName: 'نورة الحربي',
+        phone: '0508934122',
+        city: 'بريدة',
+        district: 'حي الريان - طريق الملك سلمان',
+        currentLocation: 'بريدة - وصلت مركز فرز وتوزيع بريدة وجاهزة للتوصيل',
+        courierName: 'سعد المطيري (توصيل بريدة)',
+        eta: 'اليوم قبل الساعة 10:00 م',
+        statusBadge: 'وصلت فرع بريدة 📍',
+        stageIndex: 3,
+        orderDate: 'أمس - 09:20 م',
+        total: 560,
+        items: [
+          { name: 'هيبة العود الأزرق (100 مل)', qty: 1, price: 560 }
+        ],
+        steps: [
+          { title: 'تم استلام الطلب وتأكيده', place: 'دار بيلسان - الرياض', time: 'أمس 09:20 م', desc: 'تم تأكيد الطلب بنجاح.' },
+          { title: 'تجهيز وتغليف العطور', place: 'معمل بيلسان - الرياض', time: 'أمس 10:10 م', desc: 'تم تجهيز عطر هيبة العود الأزرق.' },
+          { title: 'تم الشحن إلى بريدة', place: 'طريق الرياض - بريدة', time: 'اليوم 08:00 ص', desc: 'انطلقت الشحنة إلى بريدة.' },
+          { title: 'وصلت مركز التوزيع (الموقع الحالي)', place: 'مركز فرز الشحنات - بريدة', time: 'الآن', desc: 'الشحنة متواجدة حالياً في بريدة وجاري جدولة التوصيل لحي الريان.' },
+          { title: 'خرجت للتوصيل مع المندوب', place: 'بريدة - حي الريان', time: 'الخطوة القادمة', desc: 'سيتواصل المندوب قبل الوصول.' },
+          { title: 'تم التسليم للعميل', place: 'بريدة', time: 'قريباً', desc: 'تسليم الطلبية.' }
+        ]
+      },
+      {
+        orderId: 'BLS-1042',
+        customerName: 'سلطان الغامدي',
+        phone: '0567712094',
+        city: 'جدة',
+        district: 'حي الروضة - شارع التحلية',
+        currentLocation: 'جدة - تم التسليم بنجاح للعميل في حي الروضة',
+        courierName: 'خالد الزهراني',
+        eta: 'تم التسليم ✅',
+        statusBadge: 'تم التسليم بنجاح ✅',
+        stageIndex: 5,
+        orderDate: 'قبل يومين',
+        total: 790,
+        items: [
+          { name: 'صندوق بيلسان للهدايا (3 × 50 مل)', qty: 1, price: 790 }
+        ],
+        steps: [
+          { title: 'تم استلام الطلب وتأكيده', place: 'دار بيلسان - الرياض', time: 'قبل يومين', desc: 'تم اعتماد الطلب.' },
+          { title: 'تجهيز وتغليف صندوق الهدايا', place: 'معمل بيلسان - الرياض', time: 'قبل يومين', desc: 'تم تجهيز الصندوق الفاخر.' },
+          { title: 'تم الشحن إلى جدة', place: 'رحلة الشحن إلى جدة', time: 'أمس', desc: 'وصلت الشحنة إلى جدة.' },
+          { title: 'وصلت مركز التوزيع المحلي', place: 'مركز فرز جدة - حي الصفا', time: 'أمس', desc: 'تمت معالجة الشحنة.' },
+          { title: 'خرجت للتوصيل مع المندوب', place: 'جدة - حي الروضة', time: 'أمس', desc: 'توجه المندوب للعنوان.' },
+          { title: 'تم التسليم للعميل (مكتمل)', place: 'جدة - حي الروضة', time: 'أمس', desc: 'تم تسليم الطلب بنجاح.' }
+        ]
+      },
+      {
+        orderId: 'BLS-1039',
+        customerName: 'ريم الدوسري',
+        phone: '0543309811',
+        city: 'الدمام',
+        district: 'حي الشاطئ الغربي',
+        currentLocation: 'في الطريق السريع (الرياض ← الدمام)',
+        courierName: 'النقل السريع المبرد',
+        eta: 'غداً الساعة 02:00 ظهراً',
+        statusBadge: 'في الطريق إلى الدمام 🚛',
+        stageIndex: 2,
+        orderDate: 'اليوم - 01:10 م',
+        total: 680,
+        items: [
+          { name: 'سحابة مسك بيلسان (100 مل)', qty: 1, price: 320 },
+          { name: 'نسيم غراس الفرنسي (100 مل)', qty: 1, price: 360 }
+        ],
+        steps: [
+          { title: 'تم استلام الطلب وتأكيده', place: 'دار بيلسان - الرياض', time: 'اليوم 01:10 م', desc: 'تم تأكيد الطلب.' },
+          { title: 'تجهيز وتغليف العطور', place: 'معمل بيلسان - الرياض', time: 'اليوم 02:00 م', desc: 'تم تجهيز العطور.' },
+          { title: 'في الطريق إلى الدمام (الموقع الحالي)', place: 'طريق الرياض - الدمام السريع', time: 'الآن', desc: 'الشحنة في طريقها إلى مركز فرز الدمام.' },
+          { title: 'وصول الشحنة لمركز فرز الدمام', place: 'مركز توزيع الدمام', time: 'الخطوة القادمة', desc: 'سيتم الفرز فور الوصول.' },
+          { title: 'خرجت للتوصيل مع المندوب', place: 'الدمام - حي الشاطئ الغربي', time: 'قريباً', desc: 'التوصيل للعنوان.' },
+          { title: 'تم التسليم للعميل', place: 'الدمام', time: 'قريباً', desc: 'إتمام التسليم.' }
+        ]
+      }
+    ];
+
+    function loadStoredOrders() {
+      try {
+        const raw = localStorage.getItem('bilsan_orders_v2');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (err) {}
+      return DEFAULT_CUSTOMER_ORDERS;
+    }
+
+    function saveStoredOrders(list) {
+      try {
+        localStorage.setItem('bilsan_orders_v2', JSON.stringify(list));
+      } catch (err) {}
+    }
+
+    const appState = {
+      activeScreen: 'home',
+      catalogCategory: 'الكل',
+      detailPerfumeId: 1,
+      detailSize: 100,
+      wishlist: [1, 2],
+      cart: [
+        { key: '1-100', id: 1, name: 'بيلسان الملكي', sizeLabel: '100 مل', price: 480, qty: 1, color: '#0e3324', accent: '#d4af37' }
+      ],
+      discountRate: 0,
+      quizIndex: 0,
+      quizChoices: [],
+      customColor: '#0b291d',
+      customAccent: '#d4af37',
+      customNotes: ['عود كمبودي', 'ورد طائفي'],
+      customEngraving: 'إصدار خاص',
+      customerOrders: loadStoredOrders(),
+      selectedTrackingId: 'BLS-1048',
+      lastConfirmedOrderId: 'BLS-1048'
+    };
+
+    function renderBottleSvg(colorHex, accentHex, width, height) {
+      const w = width || 76;
+      const h = height || 104;
+      return `
+        <svg width="${w}" height="${h}" viewBox="0 0 80 110" fill="none" aria-hidden="true">
+          <rect x="31" y="6" width="18" height="8" rx="2.5" fill="${accentHex || '#d4af37'}" />
+          <rect x="27" y="14" width="26" height="9" rx="3" fill="#0d291d" stroke="${accentHex || '#d4af37'}" stroke-width="1.8" />
+          <path d="M18 32C18 26.5 22.5 23 28 23H52C57.5 23 62 26.5 62 32V92C62 98.5 57.5 103 51 103H29C22.5 103 18 98.5 18 92V32Z" fill="${colorHex || '#0e3324'}" stroke="${accentHex || '#d4af37'}" stroke-width="2.2" />
+          <rect x="24" y="46" width="32" height="34" rx="5" fill="#071811" fill-opacity="0.72" stroke="${accentHex || '#d4af37'}" stroke-width="1.2" />
+          <text x="40" y="61" text-anchor="middle" fill="${accentHex || '#f3dc8d'}" font-size="9.5" font-family="Amiri, serif" font-weight="700">بيلسان</text>
+          <text x="40" y="73" text-anchor="middle" fill="#d4af37" font-size="6.2" font-family="Tajawal, sans-serif" letter-spacing="1">BILSAN</text>
+        </svg>
+      `;
+    }
+
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      box.textContent = message;
+      box.classList.add('show');
+      clearTimeout(window.__bilsanToastTimer);
+      window.__bilsanToastTimer = setTimeout(() => {
+        box.classList.remove('show');
+      }, 2600);
+    }
+
+    function syncCounters() {
+      const favCount = appState.wishlist.length;
+      const cartCount = appState.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('header-fav-count').textContent = String(favCount);
+      document.getElementById('header-cart-count').textContent = String(cartCount);
+    }
+
+    function switchScreen(screenName) {
+      appState.activeScreen = screenName;
+
+      document.querySelectorAll('.screen-view').forEach(sec => {
+        sec.classList.toggle('active', sec.id === 'screen-' + screenName);
+      });
+
+      document.querySelectorAll('.screen-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.screen === screenName);
+      });
+
+      document.querySelectorAll('.mobile-bottom-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mscreen === screenName);
+      });
+
+      if (screenName === 'home') renderHomeScreen();
+      if (screenName === 'catalog') renderCatalogScreen();
+      if (screenName === 'detail') renderDetailScreen();
+      if (screenName === 'quiz') renderQuizScreen();
+      if (screenName === 'custom') renderCustomScreen();
+      if (screenName === 'wishlist') renderWishlistScreen();
+      if (screenName === 'cart') renderCartScreen();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleWishlist(perfumeId) {
+      const idx = appState.wishlist.indexOf(perfumeId);
+      if (idx === -1) {
+        appState.wishlist.push(perfumeId);
+        showToast('تمت إضافة العطر إلى المفضلة ❤️');
+      } else {
+        appState.wishlist.splice(idx, 1);
+        showToast('تمت إزالة العطر من المفضلة');
+      }
+      syncCounters();
+      if (appState.activeScreen === 'home') renderHomeScreen();
+      if (appState.activeScreen === 'catalog') renderCatalogScreen();
+      if (appState.activeScreen === 'wishlist') renderWishlistScreen();
+      if (appState.activeScreen === 'detail') renderDetailScreen();
+    }
+
+    function getSizeMultiplier(sizeMl) {
+      if (sizeMl === 50) return 0.72;
+      if (sizeMl === 200) return 1.65;
+      return 1;
+    }
+
+    function getPriceForSize(basePrice, sizeMl) {
+      return Math.round(basePrice * getSizeMultiplier(sizeMl));
+    }
+
+    function addPerfumeToCart(perfumeId, sizeMl) {
+      const perfume = PERFUMES_DATA.find(p => p.id === perfumeId);
+      if (!perfume) return;
+      const chosenSize = sizeMl || 100;
+      const unitPrice = getPriceForSize(perfume.price, chosenSize);
+      const key = `${perfume.id}-${chosenSize}`;
+
+      const existing = appState.cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        appState.cart.push({
+          key: key,
+          id: perfume.id,
+          name: perfume.name,
+          sizeLabel: `${chosenSize} مل`,
+          price: unitPrice,
+          qty: 1,
+          color: perfume.color,
+          accent: perfume.accent
+        });
+      }
+
+      syncCounters();
+      showToast(`تمت إضافة "${perfume.name}" (${chosenSize} مل) إلى السلة 🛒`);
+      if (appState.activeScreen === 'cart') renderCartScreen();
+    }
+
+    function viewPerfumeDetail(perfumeId) {
+      appState.detailPerfumeId = perfumeId;
+      appState.detailSize = 100;
+      switchScreen('detail');
+    }
+
+    function renderPerfumeCard(perfume) {
+      const isFav = appState.wishlist.includes(perfume.id);
+      return `
+        <article class="perfume-card">
+          <div>
+            <div class="perfume-visual-stage">
+              <button type="button" class="fav-toggle-btn" onclick="toggleWishlist(${perfume.id})" title="المفضلة">
+                ${isFav ? '❤️' : '🤍'}
+              </button>
+              <div onclick="viewPerfumeDetail(${perfume.id})" style="cursor: pointer;">
+                ${renderBottleSvg(perfume.color, perfume.accent, 78, 108)}
+              </div>
+            </div>
+            <div style="margin-top: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                <span class="perfume-cat-tag">${perfume.category}</span>
+                <span style="font-size: 0.7rem; color: var(--gold-light); background: rgba(212,175,55,0.12); padding: 2px 8px; border-radius: 999px;">${perfume.badge}</span>
+              </div>
+              <h3 class="perfume-name" style="cursor: pointer; margin-top: 4px;" onclick="viewPerfumeDetail(${perfume.id})">${perfume.name}</h3>
+              <p class="perfume-notes" style="margin-top: 4px;">${perfume.shortNotes}</p>
+            </div>
+          </div>
+
+          <div class="perfume-price-row">
+            <span class="perfume-price">${perfume.price} ر.س</span>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" class="btn-outline" style="padding: 6px 10px; font-size: 0.78rem;" onclick="viewPerfumeDetail(${perfume.id})">التفاصيل</button>
+              <button type="button" class="btn-gold" style="padding: 6px 12px; font-size: 0.78rem;" onclick="addPerfumeToCart(${perfume.id}, 100)">أضف للسلة</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeScreen() {
+      const heroSvgBox = document.getElementById('hero-featured-svg');
+      if (heroSvgBox) {
+        heroSvgBox.innerHTML = renderBottleSvg('#0e3324', '#d4af37', 88, 120);
+      }
+
+      const galleryBox = document.getElementById('home-featured-gallery');
+      if (galleryBox) {
+        galleryBox.innerHTML = PERFUMES_DATA.slice(0, 4).map(p => renderPerfumeCard(p)).join('');
+      }
+
+      const bestsellersBox = document.getElementById('home-bestsellers');
+      if (bestsellersBox) {
+        bestsellersBox.innerHTML = PERFUMES_DATA.slice(1, 4).map(p => renderPerfumeCard(p)).join('');
+      }
+    }
+
+    function renderCatalogScreen() {
+      const pillsBox = document.getElementById('catalog-category-pills');
+      pillsBox.innerHTML = CATEGORIES.map(cat => `
+        <button type="button" class="filter-pill ${appState.catalogCategory === cat ? 'active' : ''}" onclick="setCatalogCategory('${cat}')">${cat}</button>
+      `).join('');
+
+      const query = (document.getElementById('catalog-search-input').value || '').trim().toLowerCase();
+      const sortMode = document.getElementById('catalog-sort-select').value;
+
+      let list = PERFUMES_DATA.filter(p => {
+        const matchCat = appState.catalogCategory === 'الكل' || p.category === appState.catalogCategory;
+        const matchQuery = !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.shortNotes.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (sortMode === 'price-asc') {
+        list = [...list].sort((a, b) => a.price - b.price);
+      } else if (sortMode === 'price-desc') {
+        list = [...list].sort((a, b) => b.price - a.price);
+      }
+
+      const gridBox = document.getElementById('catalog-grid');
+      if (list.length === 0) {
+        gridBox.innerHTML = `
+          <div class="luxury-card" style="grid-column: 1 / -1; text-align: center;">
+            <p style="color: var(--gold-light); margin-bottom: 10px;">لا توجد عطور مطابقة لبحثك حالياً.</p>
+            <button type="button" class="btn-outline" onclick="resetCatalogFilters()">إعادة ضبط البحث</button>
+          </div>
+        `;
+        return;
+      }
+
+      gridBox.innerHTML = list.map(p => renderPerfumeCard(p)).join('');
+    }
+
+    function setCatalogCategory(category) {
+      appState.catalogCategory = category;
+      renderCatalogScreen();
+    }
+
+    function resetCatalogFilters() {
+      appState.catalogCategory = 'الكل';
+      document.getElementById('catalog-search-input').value = '';
+      document.getElementById('catalog-sort-select').value = 'featured';
+      renderCatalogScreen();
+    }
+
+    function renderDetailScreen() {
+      const perfume = PERFUMES_DATA.find(p => p.id === appState.detailPerfumeId) || PERFUMES_DATA[0];
+      const currentPrice = getPriceForSize(perfume.price, appState.detailSize);
+      const isFav = appState.wishlist.includes(perfume.id);
+
+      document.getElementById('detail-content-box').innerHTML = `
+        <div class="grid-2" style="align-items: center;">
+          <div class="perfume-visual-stage" style="min-height: 260px;">
+            ${renderBottleSvg(perfume.color, perfume.accent, 118, 162)}
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <span class="section-tag">${perfume.category}</span>
+            <h3 class="serif-title" style="font-size: 2rem; color: #fff;">${perfume.name}</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">${perfume.description}</p>
+
+            <div class="pyramid-box" style="display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem;">
+              <div><strong style="color: var(--gold);">الافتتاحية:</strong> ${perfume.top}</div>
+              <div><strong style="color: var(--gold);">القلب:</strong> ${perfume.heart}</div>
+              <div><strong style="color: var(--gold);">القاعدة:</strong> ${perfume.base}</div>
+            </div>
+
+            <div>
+              <div style="font-size: 0.84rem; font-weight: 700; color: var(--gold-light); margin-bottom: 8px;">اختر حجم العبوة:</div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                ${[50, 100, 200].map(sz => `
+                  <button type="button" class="size-btn ${appState.detailSize === sz ? 'active' : ''}" onclick="selectDetailSize(${sz})">${sz} مل</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; flex-wrap: wrap;">
+              <span style="font-size: 1.45rem; font-weight: 800; color: var(--gold);">${currentPrice} ر.س</span>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn-outline" onclick="toggleWishlist(${perfume.id})">${isFav ? '❤️ في المفضلة' : '🤍 أضف للمفضلة'}</button>
+                <button type="button" class="btn-gold" onclick="addPerfumeToCart(${perfume.id}, ${appState.detailSize})">🛒 أضف للسلة</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectDetailSize(sz) {
+      appState.detailSize = sz;
+      renderDetailScreen();
+    }
+
+    function renderQuizScreen() {
+      const box = document.getElementById('quiz-container');
+      if (appState.quizIndex >= QUIZ_QUESTIONS.length) {
+        const tally = {};
+        appState.quizChoices.forEach(id => {
+          tally[id] = (tally[id] || 0) + 1;
+        });
+        let bestId = 1;
+        let maxCount = 0;
+        Object.keys(tally).forEach(k => {
+          if (tally[k] > maxCount) {
+            maxCount = tally[k];
+            bestId = Number(k);
+          }
+        });
+        const recommended = PERFUMES_DATA.find(p => p.id === bestId) || PERFUMES_DATA[0];
+
+        box.innerHTML = `
+          <div style="text-align: center; max-width: 520px; margin: 0 auto;">
+            <span class="section-tag">✨ الترشيح المثالي لك</span>
+            <h3 class="serif-title" style="font-size: 1.9rem; color: var(--gold-light); margin-bottom: 10px;">عطر "${recommended.name}" يناسب ذوقك</h3>
+            <div style="display: flex; justify-content: center; margin: 14px 0;">
+              ${renderBottleSvg(recommended.color, recommended.accent, 96, 132)}
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">${recommended.description}</p>
+            <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn-gold" onclick="addPerfumeToCart(${recommended.id}, 100)">🛒 أضف للسلة (${recommended.price} ر.س)</button>
+              <button type="button" class="btn-outline" onclick="viewPerfumeDetail(${recommended.id})">تفاصيل العطر</button>
+              <button type="button" class="btn-outline" onclick="resetQuiz()">إعادة الاختبار</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const currentQ = QUIZ_QUESTIONS[appState.quizIndex];
+      box.innerHTML = `
+        <div style="max-width: 620px; margin: 0 auto;">
+          <div style="font-size: 0.82rem; color: var(--gold); font-weight: 700; margin-bottom: 6px;">
+            السؤال ${appState.quizIndex + 1} من ${QUIZ_QUESTIONS.length}
+          </div>
+          <h3 class="serif-title" style="font-size: 1.65rem; color: #fff; margin-bottom: 16px;">${currentQ.q}</h3>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            ${currentQ.options.map(opt => `
+              <button type="button" class="btn-outline" style="justify-content: flex-start; padding: 14px 16px; text-align: right;" onclick="answerQuiz(${opt.perfumeId})">
+                <span>✦</span>
+                <span>${opt.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(perfumeId) {
+      appState.quizChoices.push(perfumeId);
+      appState.quizIndex += 1;
+      renderQuizScreen();
+    }
+
+    function resetQuiz() {
+      appState.quizIndex = 0;
+      appState.quizChoices = [];
+      renderQuizScreen();
+    }
+
+    function renderCustomScreen() {
+      const swatchesBox = document.getElementById('custom-color-swatches');
+      swatchesBox.innerHTML = CUSTOM_COLORS.map(c => `
+        <button type="button" class="color-swatch ${appState.customColor === c.hex ? 'active' : ''}" style="background: ${c.hex};" title="${c.label}" onclick="selectCustomColor('${c.hex}', '${c.accent}')"></button>
+      `).join('');
+
+      const notesBox = document.getElementById('custom-notes-chips');
+      notesBox.innerHTML = CUSTOM_NOTES.map(note => {
+        const active = appState.customNotes.includes(note);
+        return `<button type="button" class="note-chip ${active ? 'active' : ''}" onclick="toggleCustomNote('${note}')">${note}</button>`;
+      }).join('');
+
+      updateCustomBuilder();
+    }
+
+    function selectCustomColor(hex, accent) {
+      appState.customColor = hex;
+      appState.customAccent = accent;
+      renderCustomScreen();
+    }
+
+    function toggleCustomNote(note) {
+      const idx = appState.customNotes.indexOf(note);
+      if (idx !== -1) {
+        if (appState.customNotes.length > 1) {
+          appState.customNotes.splice(idx, 1);
+        } else {
+          showToast('يجب اختيار نوتة عطرية واحدة على الأقل');
+        }
+      } else {
+        if (appState.customNotes.length >= 3) {
+          showToast('يمكنك اختيار حتى 3 نوتات عطرية كحد أقصى');
+          return;
+        }
+        appState.customNotes.push(note);
+      }
+      renderCustomScreen();
+    }
+
+    function updateCustomBuilder() {
+      const inputEl = document.getElementById('custom-engraving-input');
+      if (inputEl) {
+        appState.customEngraving = inputEl.value.trim() || 'إصدار خاص';
+      }
+      const price = 350 + (appState.customNotes.length * 40);
+      document.getElementById('custom-bottle-preview').innerHTML = renderBottleSvg(appState.customColor, appState.customAccent, 102, 140);
+      document.getElementById('custom-preview-title').textContent = appState.customEngraving;
+      document.getElementById('custom-preview-notes').textContent = appState.customNotes.join(' • ');
+      document.getElementById('custom-price-label').textContent = String(price);
+    }
+
+    function addCustomPerfumeToCart() {
+      const price = 350 + (appState.customNotes.length * 40);
+      const title = `عطر خاص (${appState.customEngraving})`;
+      const key = `custom-${title}-${appState.customNotes.join('-')}`;
+      const existing = appState.cart.find(c => c.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        appState.cart.push({
+          key: key,
+          id: 900 + Math.floor(Math.random() * 99),
+          name: title,
+          sizeLabel: '100 مل',
+          price: price,
+          qty: 1,
+          color: appState.customColor,
+          accent: appState.customAccent
+        });
+      }
+      syncCounters();
+      showToast('تمت إضافة عطرك الخاص إلى السلة 🎨');
+      switchScreen('cart');
+    }
+
+    function renderWishlistScreen() {
+      const container = document.getElementById('wishlist-container');
+      const items = PERFUMES_DATA.filter(p => appState.wishlist.includes(p.id));
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="luxury-card" style="text-align: center;">
+            <p style="color: var(--text-muted); margin-bottom: 12px;">قائمة المفضلة فارغة حالياً.</p>
+            <button type="button" class="btn-gold" onclick="switchScreen('catalog')">اكتشف عطور بيلسان</button>
+          </div>
+        `;
+        return;
+      }
+      container.innerHTML = `<div class="grid-3">${items.map(p => renderPerfumeCard(p)).join('')}</div>`;
+    }
+
+    function renderCartScreen() {
+      const container = document.getElementById('cart-container');
+      if (appState.cart.length === 0) {
+        container.innerHTML = `
+          <div class="luxury-card" style="text-align: center;">
+            <p style="color: var(--text-muted); margin-bottom: 12px;">سلة المشتريات فارغة حالياً.</p>
+            <button type="button" class="btn-gold" onclick="switchScreen('catalog')">تسوق العطور الآن</button>
+          </div>
+        `;
+        return;
+      }
+
+      const subtotal = appState.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discountAmount = Math.round(subtotal * appState.discountRate);
+      const afterDiscount = Math.max(0, subtotal - discountAmount);
+      const shippingFee = afterDiscount >= 399 ? 0 : 25;
+      const total = afterDiscount + shippingFee;
+
+      container.innerHTML = `
+        <div class="grid-2" style="align-items: start;">
+          <div class="luxury-card">
+            <h3 class="serif-title" style="font-size: 1.45rem; color: var(--gold-light); margin-bottom: 12px;">العطور المختارة (${appState.cart.reduce((s, i) => s + i.qty, 0)})</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              ${appState.cart.map(item => `
+                <div class="cart-item-row">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    ${renderBottleSvg(item.color, item.accent, 42, 58)}
+                    <div>
+                      <div style="font-weight: 700; color: #fff;">${item.name}</div>
+                      <div style="font-size: 0.78rem; color: var(--text-muted);">الحجم: ${item.sizeLabel} • سعر الوحدة: ${item.price} ر.س</div>
+                    </div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="qty-box">
+                      <button type="button" class="qty-btn" onclick="changeCartQty('${item.key}', -1)">-</button>
+                      <span style="font-weight: 800; min-width: 18px; text-align: center;">${item.qty}</span>
+                      <button type="button" class="qty-btn" onclick="changeCartQty('${item.key}', 1)">+</button>
+                    </div>
+                    <strong style="color: var(--gold); min-width: 72px; text-align: left;">${item.price * item.qty} ر.س</strong>
+                    <button type="button" class="qty-btn" style="color: #fca5a5;" onclick="removeCartItem('${item.key}')" title="حذف">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-top: 16px;">
+              <input id="promo-code-input" class="luxury-input" type="text" placeholder="كود الخصم (مثال: BILSAN10)" value="${appState.discountRate > 0 ? 'BILSAN10' : ''}" />
+              <button type="button" class="btn-outline" onclick="applyPromoCode()">تطبيق</button>
+            </div>
+          </div>
+
+          <div class="luxury-card">
+            <h3 class="serif-title" style="font-size: 1.45rem; color: var(--gold-light); margin-bottom: 12px;">ملخص المجموع وإتمام الطلب</h3>
+            <div class="pyramid-box" style="display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; margin-bottom: 16px;">
+              <div style="display: flex; justify-content: space-between;">
+                <span>المجموع الفرعي:</span>
+                <strong>${subtotal} ر.س</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; color: #6ee7b7;">
+                <span>الخصم:</span>
+                <strong>-${discountAmount} ر.س</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>الشحن والتوصيل:</span>
+                <strong>${shippingFee === 0 ? 'مجاني' : shippingFee + ' ر.س'}</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border-gold); padding-top: 8px; font-size: 1.1rem; color: var(--gold);">
+                <strong>المجموع الكلي:</strong>
+                <strong>${total} ر.س</strong>
+              </div>
+            </div>
+
+            <form onsubmit="confirmCheckout(event)" style="display: flex; flex-direction: column; gap: 10px;">
+              <input id="order-customer-name" class="luxury-input" type="text" required placeholder="اسم المستلم الكامل" />
+              <input id="order-customer-phone" class="luxury-input" type="tel" required placeholder="رقم الجوال (05xxxxxxxx)" />
+              <select id="order-customer-city" class="luxury-select">
+                <option value="الرياض">الرياض</option>
+                <option value="بريدة">بريدة</option>
+                <option value="جدة">جدة</option>
+                <option value="الدمام">الدمام</option>
+                <option value="المدينة المنورة">المدينة المنورة</option>
+              </select>
+              <button type="submit" class="btn-gold" style="width: 100%; margin-top: 4px;">تأكيد الطلب</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeCartQty(key, delta) {
+      const target = appState.cart.find(item => item.key === key);
+      if (!target) return;
+      target.qty += delta;
+      if (target.qty <= 0) {
+        appState.cart = appState.cart.filter(item => item.key !== key);
+      }
+      syncCounters();
+      renderCartScreen();
+    }
+
+    function removeCartItem(key) {
+      appState.cart = appState.cart.filter(item => item.key !== key);
+      syncCounters();
+      renderCartScreen();
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById('promo-code-input');
+      const code = (input ? input.value : '').trim().toUpperCase();
+      if (code === 'BILSAN10') {
+        appState.discountRate = 0.10;
+        showToast('تم تفعيل كود الخصم BILSAN10 بنجاح (خصم 10%) 🎉');
+      } else {
+        appState.discountRate = 0;
+        showToast('كود الخصم غير صحيح، جرّب BILSAN10');
+      }
+      renderCartScreen();
+    }
+
+    function confirmCheckout(e) {
+      e.preventDefault();
+      if (appState.cart.length === 0) {
+        showToast('السلة فارغة حالياً');
+        return;
+      }
+
+      const name = document.getElementById('order-customer-name').value.trim();
+      const phone = document.getElementById('order-customer-phone').value.trim();
+      const city = document.getElementById('order-customer-city').value;
+
+      const subtotal = appState.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discountAmount = Math.round(subtotal * appState.discountRate);
+      const afterDiscount = Math.max(0, subtotal - discountAmount);
+      const shippingFee = afterDiscount >= 399 ? 0 : 25;
+      const total = afterDiscount + shippingFee;
+
+      const newId = 'BLS-' + Math.floor(2000 + Math.random() * 7999);
+      const newOrder = {
+        orderId: newId,
+        customerName: name,
+        phone: phone,
+        city: city,
+        district: 'حي الورود - التوصيل السريع',
+        currentLocation: `مقر بيلسان (الرياض) - جاري تجهيز الطلبية للشحن إلى ${city}`,
+        courierName: `مندوب بيلسان السريع - ${city}`,
+        eta: city === 'الرياض' ? 'اليوم خلال 3 ساعات' : 'خلال 24 - 48 ساعة',
+        statusBadge: 'جاري تجهيز الطلبية 🎁',
+        stageIndex: 1,
+        orderDate: 'الآن',
+        total: total,
+        items: appState.cart.map(c => ({
+          name: `${c.name} (${c.sizeLabel})`,
+          qty: c.qty,
+          price: c.price * c.qty
+        })),
+        steps: [
+          { title: 'تم استلام الطلب وتأكيده', place: 'متجر بيلسان الإلكتروني', time: 'الآن', desc: `تم تسجيل طلب العميل ${name}.` },
+          { title: 'جاري تجهيز وتغليف الطلبية (الموقع الحالي)', place: 'معمل بيلسان - الرياض', time: 'قيد التنفيذ', desc: 'يتم الآن تجهيز العطور وتغليفها.' },
+          { title: 'تسليم الشحنة للناقل', place: `مستودع الشحن المتجه إلى ${city}`, time: 'الخطوة القادمة', desc: 'سيتم شحن الطلبية قريباً.' },
+          { title: `وصول الشحنة إلى مركز توزيع ${city}`, place: `مركز فرز الشحنات - ${city}`, time: 'قريباً', desc: `فرز الشحنة في ${city}.` },
+          { title: 'خرجت للتوصيل مع المندوب', place: `${city}`, time: 'قريباً', desc: 'التوصيل للعنوان.' },
+          { title: 'تم التسليم للعميل', place: `${city}`, time: 'قريباً', desc: 'إتمام التسليم.' }
+        ]
+      };
+
+      appState.customerOrders.unshift(newOrder);
+      saveStoredOrders(appState.customerOrders);
+      appState.selectedTrackingId = newId;
+      appState.lastConfirmedOrderId = newId;
+
+      document.getElementById('order-modal-id').textContent = '#' + newId;
+      document.getElementById('order-modal-msg').textContent = `شكراً لك ${name}، تم تأكيد طلبك المتجه إلى ${city} وجاري تجهيزه.`;
+      document.getElementById('order-modal').classList.add('open');
+
+      appState.cart = [];
+      appState.discountRate = 0;
+      syncCounters();
+      renderCartScreen();
+    }
+
+    function closeOrderModal() {
+      document.getElementById('order-modal').classList.remove('open');
+      switchScreen('home');
+    }
+
+    function trackLatestConfirmedOrder() {
+      document.getElementById('order-modal').classList.remove('open');
+      openTrackingView(appState.lastConfirmedOrderId);
+    }
+
+    function openTrackingView(orderId) {
+      if (orderId) {
+        appState.selectedTrackingId = orderId;
+      }
+      const searchInput = document.getElementById('tracking-search-input');
+      if (searchInput) searchInput.value = '';
+      renderTrackingModal();
+      document.getElementById('tracking-modal').classList.add('open');
+    }
+
+    function closeTrackingView() {
+      document.getElementById('tracking-modal').classList.remove('open');
+    }
+
+    function selectTrackedOrder(orderId) {
+      appState.selectedTrackingId = orderId;
+      renderTrackingModal();
+    }
+
+    function searchOrderTracking() {
+      const q = (document.getElementById('tracking-search-input').value || '').trim().toLowerCase().replace('#', '');
+      if (!q) {
+        renderTrackingModal();
+        return;
+      }
+      const found = appState.customerOrders.find(o =>
+        o.orderId.toLowerCase().includes(q) ||
+        o.customerName.toLowerCase().includes(q) ||
+        o.city.toLowerCase().includes(q) ||
+        o.phone.includes(q)
+      );
+      if (found) {
+        appState.selectedTrackingId = found.orderId;
+        renderTrackingModal();
+      } else {
+        document.getElementById('tracking-details-container').innerHTML = `
+          <div class="pyramid-box" style="text-align: center;">
+            <p style="color: var(--gold-light);">لم يتم العثور على طلب يطابق "${q}"</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderTrackingModal() {
+      const pillsEl = document.getElementById('tracking-quick-pills');
+      pillsEl.innerHTML = appState.customerOrders.map(o => `
+        <button type="button" class="filter-pill ${o.orderId === appState.selectedTrackingId ? 'active' : ''}" onclick="selectTrackedOrder('${o.orderId}')">
+          #${o.orderId} • ${o.customerName} (${o.city})
+        </button>
+      `).join('');
+
+      const order = appState.customerOrders.find(o => o.orderId === appState.selectedTrackingId) || appState.customerOrders[0];
+      if (!order) return;
+
+      document.getElementById('tracking-details-container').innerHTML = `
+        <div class="live-route-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <div>
+              <span style="font-size: 0.78rem; color: var(--gold); font-weight: 800;">رقم الطلب: #${order.orderId} • العميل: ${order.customerName}</span>
+              <h3 class="serif-title" style="font-size: 1.4rem; color: #fff;">الوجهة: ${order.city} (${order.district})</h3>
+            </div>
+            <span class="section-tag" style="background: rgba(212, 175, 55, 0.2); color: var(--gold-light);">${order.statusBadge}</span>
+          </div>
+
+          <div class="pyramid-box" style="border-color: var(--gold); margin-bottom: 10px;">
+            <div style="font-size: 0.78rem; color: var(--gold); font-weight: 700;">📍 أين وصلت الطلبية الآن:</div>
+            <div style="font-size: 0.98rem; font-weight: 800; color: #fff; margin-top: 2px;">${order.currentLocation}</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; font-size: 0.82rem;">
+            <div class="pyramid-box">
+              <span style="color: var(--text-muted); display: block;">المندوب / الشحن:</span>
+              <strong style="color: var(--gold-light);">${order.courierName}</strong>
+            </div>
+            <div class="pyramid-box">
+              <span style="color: var(--text-muted); display: block;">الوقت المتوقع:</span>
+              <strong style="color: #6ee7b7;">${order.eta}</strong>
+            </div>
+            <div class="pyramid-box">
+              <span style="color: var(--text-muted); display: block;">الإجمالي:</span>
+              <strong style="color: var(--gold);">${order.total} ر.س</strong>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="serif-title" style="font-size: 1.2rem; color: var(--gold-light); margin-bottom: 6px;">🗺️ مراحل توصيل الطلبية:</h4>
+        <div class="tracking-timeline">
+          ${order.steps.map((step, idx) => {
+            const cls = idx < order.stageIndex ? 'done' : (idx === order.stageIndex ? 'current' : '');
+            return `
+              <div class="track-step ${cls}">
+                <span class="track-dot"></span>
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;">
+                  <strong style="color: ${idx === order.stageIndex ? 'var(--gold)' : '#fff'}; font-size: 0.9rem;">${step.title}</strong>
+                  <span style="font-size: 0.76rem; color: var(--gold-light);">${step.time}</span>
+                </div>
+                <div style="font-size: 0.8rem; color: #6ee7b7; font-weight: 700; margin-top: 2px;">📌 المكان: ${step.place}</div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">${step.desc}</p>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="pyramid-box">
+          <strong style="color: var(--gold-light); font-size: 0.86rem; display: block; margin-bottom: 6px;">🧴 محتويات الطلبية:</strong>
+          <div style="display: flex; flex-direction: column; gap: 5px; font-size: 0.84rem;">
+            ${order.items.map(it => `
+              <div style="display: flex; justify-content: space-between;">
+                <span>${it.name} × ${it.qty}</span>
+                <strong style="color: var(--gold);">${it.price} ر.س</strong>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function sendContactMessage(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      showToast(`شكراً لك ${name}، تم إرسال رسالتك إلى دار بيلسان بنجاح ✉️`);
+      e.target.reset();
+    }
+
+    function shareStoreLink() {
+      const shareUrl = window.location.href;
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = shareUrl;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('تم نسخ رابط متجر بيلسان للعطور بنجاح 🔗');
+      } catch (err) {
+        showToast('رابط التطبيق جاهز للمشاركة 🔗');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncCounters();
+      renderHomeScreen();
+      renderCatalogScreen();
+      renderDetailScreen();
+      renderQuizScreen();
+      renderCustomScreen();
+      renderWishlistScreen();
+      renderCartScreen();
+    });
+  </script>
+</body>
+</html>
