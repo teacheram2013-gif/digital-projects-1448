@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطواتي | خططي، أنجز، واحتفل بإنجازاتك</title>
+<style>
+:root{--sage:#788675;--sage2:#a8b19f;--cream:#f8f3ed;--paper:#fffdfa;--ink:#42483f;--muted:#85877e;--line:#e9e1d8;--gold:#c99d58}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f8f3ed,#edf0e9);font-family:Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh}
+header{padding:25px 6vw 18px;text-align:center;position:relative;overflow:hidden}
+header:before,header:after{content:"✦";position:absolute;color:#c9cbbb;font-size:30px;top:35px}header:before{right:12%}header:after{left:12%}
+.logo{width:66px;height:66px;border-radius:22px;background:#fffdfa;display:grid;place-items:center;margin:0 auto 10px;box-shadow:0 8px 24px #59634a18;font-size:34px;color:var(--sage)}
+h1{font-size:clamp(32px,6vw,48px);margin:5px 0;color:#596653;letter-spacing:1px}
+.tagline{color:var(--muted);margin:8px 0 14px}.team{display:inline-block;background:#e9e6dc;color:#626b5b;border-radius:30px;padding:9px 18px;font-size:13px}
+main{max-width:1050px;margin:auto;padding:12px 18px 45px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0 22px}
+nav button{border:1px solid var(--line);background:#fffdfa;color:var(--ink);padding:12px 20px;border-radius:24px;font:inherit;cursor:pointer;transition:.2s}
+nav button.active,nav button:hover{background:var(--sage);color:white;border-color:var(--sage)}
+.page{display:none}.page.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 9px 28px #59634a0d;margin-bottom:16px}
+h2{font-size:23px;margin:0 0 8px;color:#596653}h3{font-size:17px;margin:0 0 13px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stat{background:#f3f1e9;border-radius:18px;padding:17px;text-align:center}.stat strong{display:block;font-size:26px;color:var(--sage);margin-bottom:5px}.stat span{font-size:13px;color:var(--muted)}
+.progress-wrap{height:13px;background:#e8e5dc;border-radius:20px;overflow:hidden;margin:12px 0}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--sage),#aab59f);border-radius:20px;transition:width .3s}
+.task,.goal{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:16px;margin:9px 0;background:#fffdfa}
+.task input{accent-color:var(--sage);width:19px;height:19px}.task.done .task-name{text-decoration:line-through;color:#9a9b92}.task-name{flex:1}
+.delete{border:0;background:#f4eeea;color:#947d70;border-radius:10px;padding:7px 10px;cursor:pointer}
+form{display:flex;gap:9px;margin-top:15px}input[type=text]{min-width:0;flex:1;border:1px solid var(--line);border-radius:13px;padding:12px 14px;font:inherit;background:#fff}
+.add{border:0;border-radius:13px;background:var(--sage);color:white;padding:12px 18px;font:inherit;cursor:pointer}
+.goal small{display:block;color:var(--muted);margin-top:5px}.goal .goal-content{flex:1}.goal-mark{font-size:22px;color:var(--gold)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.badge-card{background:#f4f1e9;border-radius:18px;padding:18px 10px;text-align:center}.badge-card .emoji{font-size:30px}.badge-card strong{display:block;margin:8px 0 4px}.badge-card small{color:var(--muted)}
+.quote{text-align:center;color:#697362;background:#f0f0e8;border-radius:18px;padding:17px;margin-top:15px}
+footer{text-align:center;color:#99998f;font-size:12px;padding:15px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.badges{grid-template-columns:1fr 1fr}.card{padding:17px}form{flex-direction:column}form .add{width:100%}}
+</style>
+
+<style>
+.gallery-return-wrap{max-width:900px;margin:18px auto 8px;padding:0 16px;text-align:center;direction:rtl}
+.gallery-return{display:inline-block;background:#526b4b;color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-family:Tahoma,Arial,sans-serif;font-size:15px;font-weight:700;box-shadow:0 5px 16px #00000018;transition:opacity .2s}
+.gallery-return:hover{opacity:.88}
+</style>
+</head>
+<body>
+<div class="gallery-return-wrap"><a class="gallery-return" href="../index.html">↩ العودة إلى المعرض الرئيسي</a></div>
+
+<header>
+ <div class="logo">🎀</div>
+ <h1>خطواتي</h1>
+ <p class="tagline">خطوة صغيرة اليوم… تصنع فرقًا كبيرًا غدًا ♡</p>
+ <div class="team">إعداد الطالبات: مي محمد • رسيل يونس • ميسان جميل</div>
+</header>
+<main>
+<nav aria-label="التنقل بين صفحات الموقع">
+ <button class="active" data-page="home">⌂ الرئيسية</button>
+ <button data-page="goals">◎ أهدافي</button>
+ <button data-page="achievements">🏆 إنجازاتي</button>
+</nav>
+
+<section id="home" class="page active">
+ <div class="card">
+  <h2>أهلًا بك في خطواتي 🌿</h2>
+  <p class="sub">رتّبي يومك، تابعي تقدمك، واحتفلي بكل إنجاز مهما كان صغيرًا.</p>
+  <h3>إنجازك اليوم</h3>
+  <div class="stats">
+   <div class="stat"><strong id="doneCount">0</strong><span>مهام منجزة</span></div>
+   <div class="stat"><strong id="totalCount">0</strong><span>إجمالي المهام</span></div>
+   <div class="stat"><strong id="percent">0%</strong><span>نسبة الإنجاز</span></div>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <p class="sub" id="progressText">ابدئي بأول خطوة اليوم!</p>
+ </div>
+ <div class="card">
+  <h3>مهامي اليومية ✨</h3>
+  <div id="tasks"></div>
+  <form id="taskForm"><input id="taskInput" type="text" placeholder="اكتبي مهمة جديدة…" maxlength="90" required><button class="add">+ إضافة مهمة</button></form>
+ </div>
+ <div class="quote">«لا تستصغري خطوةً تقرّبك من حلمك» ♡</div>
+</section>
+
+<section id="goals" class="page">
+ <div class="card">
+  <h2>أهدافي 🎯</h2>
+  <p class="sub">اكتبي أهدافك الكبيرة وحوّليها إلى خطوات واضحة.</p>
+  <div id="goalsList"></div>
+  <form id="goalForm"><input id="goalInput" type="text" placeholder="ما الهدف الذي تسعين إليه؟" maxlength="100" required><button class="add">+ إضافة هدف</button></form>
+ </div>
+ <div class="quote">كل هدف عظيم يبدأ بقرار وخطوة أولى.</div>
+</section>
+
+<section id="achievements" class="page">
+ <div class="card">
+  <h2>إنجازاتي 🏆</h2>
+  <p class="sub">هنا تشاهدين أثر خطواتك ومقدار تقدمك.</p>
+  <div class="stats">
+   <div class="stat"><strong id="achievementTasks">0</strong><span>مهمة مكتملة</span></div>
+   <div class="stat"><strong id="achievementGoals">0</strong><span>هدف مكتوب</span></div>
+   <div class="stat"><strong id="achievementRate">0%</strong><span>معدل الإنجاز</span></div>
+  </div>
+  <h3>شاراتك</h3>
+  <div class="badges">
+   <div class="badge-card"><div class="emoji">🌱</div><strong>البداية الجميلة</strong><small>أضيفي أول مهمة</small></div>
+   <div class="badge-card"><div class="emoji">⭐</div><strong>خطوة منجزة</strong><small>أنجزي أول مهمة</small></div>
+   <div class="badge-card"><div class="emoji">👑</div><strong>صانعة الأهداف</strong><small>أضيفي أول هدف</small></div>
+  </div>
+ </div>
+ <div class="quote" id="congrats">إنجازاتك تستحق الاحتفال، استمري! ♡</div>
+</section>
+</main>
+<footer>خطواتي © 2026 — خططي، أنجز، واحتفل بإنجازاتك</footer>
+<script>
+const $=id=>document.getElementById(id);
+let tasks=JSON.parse(localStorage.getItem('khotwati_tasks')||'[]');
+let goals=JSON.parse(localStorage.getItem('khotwati_goals')||'[]');
+function save(){localStorage.setItem('khotwati_tasks',JSON.stringify(tasks));localStorage.setItem('khotwati_goals',JSON.stringify(goals));render()}
+function renderTasks(){
+ $('tasks').innerHTML='';
+ if(!tasks.length)$('tasks').innerHTML='<p class="sub">لا توجد مهام بعد. أضيفي أول مهمة وابدئي يومك.</p>';
+ tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task'+(t.done?' done':'');
+ const check=document.createElement('input');check.type='checkbox';check.checked=t.done;check.setAttribute('aria-label','إنجاز المهمة');check.onchange=()=>{tasks[i].done=check.checked;save()};
+ const name=document.createElement('span');name.className='task-name';name.textContent=t.name;
+ const del=document.createElement('button');del.className='delete';del.textContent='حذف';del.onclick=()=>{tasks.splice(i,1);save()};
+ row.append(check,name,del);$('tasks').append(row)})
+}
+function renderGoals(){
+ $('goalsList').innerHTML='';
+ if(!goals.length)$('goalsList').innerHTML='<p class="sub">لم تضيفي أهدافًا بعد. اكتبي هدفك الأول.</p>';
+ goals.forEach((g,i)=>{const row=document.createElement('div');row.className='goal';const mark=document.createElement('span');mark.className='goal-mark';mark.textContent='✧';const content=document.createElement('div');content.className='goal-content';const name=document.createElement('strong');name.textContent=g;const small=document.createElement('small');small.textContent='هدف جديد — خطوة نحو طموحك';content.append(name,small);const del=document.createElement('button');del.className='delete';del.textContent='حذف';del.onclick=()=>{goals.splice(i,1);save()};row.append(mark,content,del);$('goalsList').append(row)})
+}
+function render(){
+ renderTasks();renderGoals();
+ const done=tasks.filter(t=>t.done).length,total=tasks.length,rate=total?Math.round(done/total*100):0;
+ $('doneCount').textContent=done;$('totalCount').textContent=total;$('percent').textContent=rate+'%';$('progress').style.width=rate+'%';
+ $('progressText').textContent=total?(rate===100?'رائع! أنجزتِ جميع مهامك اليوم 🎉':'أكملي مهامك، أنتِ قادرة!'):'ابدئي بأول خطوة اليوم!';
+ $('achievementTasks').textContent=done;$('achievementGoals').textContent=goals.length;$('achievementRate').textContent=rate+'%';
+ $('congrats').textContent=done>=5?'إنجاز رائع! أنتِ تصنعين فرقًا بخطواتك ♡':'كل خطوة محسوبة، واصلي التقدم ♡';
+}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const v=$('taskInput').value.trim();if(v){tasks.push({name:v,done:false});$('taskInput').value='';save()}});
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();const v=$('goalInput').value.trim();if(v){goals.push(v);$('goalInput').value='';save()}});
+document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));btn.classList.add('active');$(btn.dataset.page).classList.add('active')}));
+render();
+</script>
+</body>
+</html>

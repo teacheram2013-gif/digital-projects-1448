@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d573d"><title>اكتشف السعودية | برنامج تفاعلي</title>
+<style>
+:root{--g:#0d573d;--g2:#197653;--mint:#eaf4ed;--sand:#f8f5ec;--ink:#18372b;--muted:#6d7d73;--gold:#e8c77e;--line:#e5ece6;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#fbfcfa;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.75}button,input{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}.logo{font-weight:900;color:var(--g);display:flex;align-items:center;gap:9px}.logo b{background:var(--g);color:#fff;border-radius:13px;padding:5px 10px;font-size:21px}
+.navlinks{display:flex;gap:7px;flex-wrap:wrap}.navlinks button{border:0;background:transparent;color:#52665a;padding:8px 12px;border-radius:10px}.navlinks button.active,.navlinks button:hover{background:var(--mint);color:var(--g);font-weight:bold}
+main{max-width:1160px;margin:auto;padding:25px 20px 60px}.hero{background:linear-gradient(120deg,#083c2c,#0d573d 65%,#247b56);color:#fff;border-radius:26px;padding:38px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff28;border-radius:50%;left:-80px;bottom:-170px;box-shadow:0 0 0 35px #ffffff0d,0 0 0 70px #ffffff0d}.pill{display:inline-block;background:#ffffff20;border:1px solid #ffffff45;border-radius:50px;padding:4px 12px;font-size:.82rem}.hero h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.3;margin:14px 0}.hero p{color:#dfede4;max-width:590px}.hero-art{font-size:110px;text-align:center;filter:drop-shadow(0 10px 10px #001d12aa)}.gold{color:var(--gold)}.btn{border:0;border-radius:12px;padding:10px 17px;font-weight:bold}.primary{background:var(--gold);color:#3b301a}.light{background:#ffffff18;color:#fff;border:1px solid #ffffff55}.green{background:var(--g);color:#fff}.outline{background:white;border:1px solid var(--line);color:var(--g)}.btn:hover{transform:translateY(-1px);filter:brightness(1.03)}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px}.stats strong{display:block;color:var(--gold);font-size:1.25rem}.stats small{color:#d6e8dc}
+.page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.heading{margin:30px 0 18px}.heading small{color:var(--g2);font-weight:bold}.heading h2{margin:2px 0;font-size:1.8rem}.heading p{margin:0;color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}.quick article,.panel,.region-card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px}.quick .ico{font-size:27px;background:var(--mint);width:48px;height:48px;display:grid;place-items:center;border-radius:14px}.quick h3{margin:8px 0 2px}.quick p{color:var(--muted);margin:0;font-size:.92rem}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.search{flex:1;min-width:220px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:white;outline-color:var(--g2)}.filter{padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.region-card{padding:0;overflow:hidden;transition:.18s}.region-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #143d2912}.card-top{height:95px;background:linear-gradient(135deg,#e7f0e6,#bfd7c2);display:grid;place-items:center;font-size:42px;position:relative}.fav{position:absolute;top:9px;left:9px;border:0;background:#ffffffdf;border-radius:50%;width:34px;height:34px;color:#b45b55}.card-body{padding:14px}.card-body h3{margin:0}.card-body p{margin:3px 0 12px;color:var(--muted);font-size:.88rem}.card-actions{display:flex;gap:8px}.card-actions button{flex:1;font-size:.86rem;padding:8px}
+.detailbox{margin-top:17px;padding:20px;border:1px solid #cfe1d3;background:#f5faf5;border-radius:17px;display:none}.detailbox.show{display:block}.detailbox h3{margin:0;color:var(--g)}.detailbox p{margin:6px 0;color:#53685b}
+.progress-wrap{background:#edf3ed;border-radius:99px;height:10px;overflow:hidden;margin:8px 0}.progress{height:100%;width:0;background:var(--g2);transition:.3s}
+.heritage{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.heritage article{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line)}.heritage .visual{height:125px;display:grid;place-items:center;font-size:55px;background:linear-gradient(135deg,#e9f0e6,#c7d9c6)}.heritage .txt{padding:14px}.heritage p{margin:3px 0;color:var(--muted);font-size:.9rem}
+.quizbox{max-width:760px;margin:15px auto;background:#103f30;color:white;padding:25px;border-radius:22px}.quiztop{display:flex;justify-content:space-between;gap:10px;color:#dcebe1;font-size:.9rem}.quizbox h3{font-size:1.25rem}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{border:1px solid #ffffff45;background:#ffffff0c;color:white;border-radius:12px;padding:12px;text-align:right}.answer:hover{background:#ffffff20}.answer.correct{background:#18784f;border-color:#79d7a7}.answer.wrong{background:#85483e;border-color:#e7a69b}.feedback{min-height:30px;color:var(--gold);margin:10px 0}.quizcontrols{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badgebox{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.badgeitem{background:var(--mint);border:1px solid #d7e8da;border-radius:14px;padding:10px 14px;color:var(--g)}.empty{padding:25px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cbd9ce;border-radius:15px;grid-column:1/-1}
+footer{text-align:center;background:#092f24;color:#d9e9df;padding:25px}footer strong{color:var(--gold)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:25px}.hero-art{font-size:75px}.grid,.heritage{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.navlinks{width:100%;overflow:auto;flex-wrap:nowrap}.navlinks button{white-space:nowrap}}
+@media(max-width:480px){main{padding:15px 13px 40px}.grid,.heritage,.answers{grid-template-columns:1fr}.hero h1{font-size:2rem}.stats{gap:14px}}
+</style>
+<style>
+.gallery-return-wrap{max-width:900px;margin:18px auto 8px;padding:0 16px;text-align:center;direction:rtl}
+.gallery-return{display:inline-block;background:#526b4b;color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-family:Tahoma,Arial,sans-serif;font-size:15px;font-weight:700;box-shadow:0 5px 16px #00000018;transition:opacity .2s}
+.gallery-return:hover{opacity:.88}
+</style>
+</head>
+<body>
+<div class="gallery-return-wrap"><a class="gallery-return" href="../index.html">↩ العودة إلى المعرض الرئيسي</a></div>
+
+<header><div class="nav"><div class="logo"><b>🇸🇦</b> اكتشف السعودية</div><div class="navlinks">
+<button class="active" onclick="go('home',this)">الرئيسية</button><button onclick="go('regions',this)">المناطق</button><button onclick="go('heritage',this)">تراثنا</button><button onclick="go('quiz',this)">المسابقة</button><button onclick="go('mytrip',this)">رحلتي</button>
+</div></div></header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div><span class="pill">✦ رحلة تفاعلية في وطننا</span><h1>اكتشف السعودية، <span class="gold">منطقةً منطقة</span></h1><p>تعرّف على مناطق المملكة الثلاث عشرة، واكتشف معالمها وتراثها وأكلاتها الشعبية، واجمع أختام رحلتك واختبر معلوماتك.</p><button class="btn primary" onclick="go('regions')">ابدأ الاستكشاف ←</button><div class="stats"><div><strong>١٣ منطقة</strong><small>تنتظرك للاكتشاف</small></div><div><strong id="homeStamps">٠ / ١٣</strong><small>أختام جمعتها</small></div><div><strong id="homeScore">٠</strong><small>نقاط المسابقة</small></div></div></div><div class="hero-art">🏜️🌴</div></div>
+<div class="heading"><small>ماذا ستجد هنا؟</small><h2>رحلتك تبدأ من هنا</h2><p>تعلّم، استكشف، واجمع الأختام في تجربة واحدة.</p></div>
+<div class="quick"><article><div class="ico">🗺️</div><h3>استكشف المناطق</h3><p>اختر أي منطقة واقرأ نبذة عن طبيعتها ومدنها وما يميزها.</p></article><article><div class="ico">🏛️</div><h3>تعرف على التراث</h3><p>اكتشف المعالم والعادات والأكلات والحرف التراثية.</p></article><article><div class="ico">🏆</div><h3>اجمع الأختام</h3><p>احفظ المناطق التي زرتها داخل البرنامج وتابع تقدمك.</p></article></div>
+</section>
+<section id="regions" class="page"><div class="heading"><small>خريطة اكتشافك</small><h2>مناطق المملكة الـ١٣</h2><p>اضغط «اكتشف» لقراءة المعلومات، أو اضغط القلب لحفظ المنطقة في رحلتك.</p></div>
+<div class="toolbar"><input id="search" class="search" placeholder="ابحث عن منطقة أو مدينة..." oninput="renderRegions()"><select id="filter" class="filter" onchange="renderRegions()"><option value="all">كل المناطق</option><option value="saved">المحفوظة في رحلتي</option><option value="visited">المناطق المكتشفة</option></select></div>
+<div id="regionGrid" class="grid"></div><div id="regionDetail" class="detailbox" aria-live="polite"></div>
+</section>
+<section id="heritage" class="page"><div class="heading"><small>هوية نفخر بها</small><h2>تراثنا ومعالمنا</h2><p>نماذج من تنوع الثقافة السعودية، ويمكن تطوير كل بطاقة بمعلومات وصور أكثر.</p></div>
+<div class="heritage">
+<article><div class="visual">🏰</div><div class="txt"><h3>الدرعية التاريخية</h3><p>موقع تاريخي بارز يرتبط بتاريخ الدولة السعودية الأولى.</p></div></article>
+<article><div class="visual">🏺</div><div class="txt"><h3>الحِجر في العلا</h3><p>موقع أثري يبرز جانباً من تاريخ الحضارات في شمال غرب المملكة.</p></div></article>
+<article><div class="visual">🏘️</div><div class="txt"><h3>جدة التاريخية</h3><p>منطقة تراثية معروفة ببيوتها ورواشينها وأسواقها القديمة.</p></div></article>
+<article><div class="visual">🍲</div><div class="txt"><h3>الأكلات الشعبية</h3><p>أطباق متنوعة تعكس اختلاف البيئات والعادات بين مناطق المملكة.</p></div></article>
+<article><div class="visual">🧵</div><div class="txt"><h3>الحرف التقليدية</h3><p>حرف يدوية توارثتها الأجيال، مثل النسيج والفخار وصناعة السلال.</p></div></article>
+<article><div class="visual">🎨</div><div class="txt"><h3>الفنون الشعبية</h3><p>ألوان من الفنون والأهازيج والرقصات الشعبية التي تميز مناطق المملكة.</p></div></article>
+</div></section>
+<section id="quiz" class="page"><div class="heading"><small>تحدي المستكشف</small><h2>اختبر معلوماتك</h2><p>أجب عن الأسئلة لتحصل على نقاط.</p></div>
+<div class="quizbox"><div class="quiztop"><span id="qNumber">السؤال ١ من ٥</span><span>⭐ النقاط: <b id="score">٠</b></span></div><div class="progress-wrap"><div class="progress" id="qProgress"></div></div><h3 id="question"></h3><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="quizcontrols"><span id="quizHint">اختر إجابة واحدة.</span><button class="btn primary" id="nextBtn" onclick="nextQuestion()" disabled>التالي ←</button></div></div>
+</section>
+<section id="mytrip" class="page"><div class="heading"><small>إنجازاتك</small><h2>رحلتي في السعودية</h2><p>هنا تظهر المناطق التي حفظتها أو اكتشفتها ونتيجتك في المسابقة.</p></div>
+<div class="panel"><h3>تقدم الأختام</h3><div class="progress-wrap"><div class="progress" id="stampProgress"></div></div><b id="stampCount">اكتشفت ٠ من ١٣ منطقة</b><div id="stamps" class="badgebox"></div></div>
+<div class="panel" style="margin-top:15px"><h3>المناطق المحفوظة</h3><div id="savedList" class="badgebox"></div></div>
+<div style="margin-top:15px"><button class="btn outline" onclick="resetProgress()">إعادة ضبط التقدم</button></div>
+</section>
+</main><footer><strong>اكتشف السعودية 🇸🇦</strong><div>وطنٌ نكتشفه، وفخرٌ نعيشه.</div><small>مشروع تعليمي تفاعلي للتعريف بمناطق المملكة وتراثها.</small><div style="margin-top:12px;color:#f1d78a;font-weight:700">إعداد الطالبات: الجوهرة الدندني، وريف الغالي، رهف القاضب</div></footer>
+<script>
+const regions=[
+['الرياض','الرياض','🏙️','تجمع منطقة الرياض بين التطور العمراني والمواقع التاريخية، ومن أبرز معالمها الدرعية التاريخية.','الدرعية، قصر المصمك','المأكولات النجدية'],
+['مكة المكرمة','مكة المكرمة','🕋','تضم المسجد الحرام، وتتميز بمكانتها الدينية والتاريخية وبمدن ساحلية وجبلية متنوعة.','المسجد الحرام، جدة التاريخية','الأكلات الحجازية'],
+['المدينة المنورة','المدينة المنورة','🕌','تحتضن المسجد النبوي، وتضم مواقع تاريخية وثقافية وطبيعية مميزة.','المسجد النبوي، العلا','أطباق المدينة التقليدية'],
+['القصيم','بريدة','🌴','تشتهر بالزراعة والتمور والأسواق الشعبية، وتضم مدناً ذات تاريخ تجاري وثقافي.','سوق التمور، بيت البسام','الكليجا'],
+['المنطقة الشرقية','الدمام','🌊','تطل على الخليج العربي وتتميز بسواحلها ومدنها ومراكزها الاقتصادية.','كورنيش الخبر، واحة الأحساء','الأكلات البحرية'],
+['عسير','أبها','⛰️','تتميز بالجبال والمرتفعات والطبيعة الخضراء والقرى التراثية.','قرية رجال ألمع، السودة','الأكلات العسيرية'],
+['تبوك','تبوك','🏞️','تجمع بين السواحل والجبال والصحاري والمواقع التاريخية.','قلعة تبوك، شواطئ ضباء','أطباق شمالية تقليدية'],
+['حائل','حائل','🪨','تعرف بجبالها ونقوشها الصخرية وموروثها الشعبي وكرم أهلها.','جبة، جبال أجا وسلمى','أكلات حائل الشعبية'],
+['الحدود الشمالية','عرعر','🌾','تقع في شمال المملكة وتتميز بالسهول والمراعي والطبيعة الصحراوية.','مواقع برية وطبيعية','الأطباق الشمالية'],
+['جازان','جازان','🌴','تتميز بتنوعها بين الجبال والسهول والجزر والسواحل والمنتجات الزراعية.','جزر فرسان، جبال فيفاء','المغش'],
+['نجران','نجران','🏘️','تشتهر بتراثها العمراني ومواقعها الأثرية وطابعها الثقافي المميز.','الأخدود، قصر الإمارة','الرقش'],
+['الباحة','الباحة','🌲','تشتهر بالمرتفعات والغابات والقرى الحجرية والمناظر الطبيعية.','ذي عين، غابة رغدان','الأكلات الجنوبية'],
+['الجوف','سكاكا','🫒','تشتهر ببساتين الزيتون والتمور ومواقعها التاريخية في شمال المملكة.','قلعة مارد، أعمدة الرجاجيل','أطباق الجوف التقليدية']
+];
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let saved=read('ksaSaved',[]),visited=read('ksaVisited',[]),score=read('ksaScore',0);
+function persist(){localStorage.setItem('ksaSaved',JSON.stringify(saved));localStorage.setItem('ksaVisited',JSON.stringify(visited));localStorage.setItem('ksaScore',JSON.stringify(score));updateStats()}
+function go(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navlinks button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='regions')renderRegions();if(id==='mytrip')renderTrip();window.scrollTo({top:0,behavior:'smooth'})}
+function renderRegions(){let q=(document.getElementById('search')?.value||'').trim();let f=document.getElementById('filter')?.value||'all';let list=regions.map((r,i)=>({...{r,i}})).filter(x=>(x.r[0]+x.r[1]+x.r[3]).includes(q)).filter(x=>f==='all'||(f==='saved'?saved.includes(x.i):visited.includes(x.i)));let grid=document.getElementById('regionGrid');grid.innerHTML=list.length?list.map(({r,i})=>`<article class="region-card"><div class="card-top">${r[2]}<button class="fav" title="حفظ المنطقة" onclick="toggleSave(${i})">${saved.includes(i)?'♥':'♡'}</button></div><div class="card-body"><h3>${r[0]}</h3><p>المقر الإداري: ${r[1]}</p><div class="card-actions"><button class="btn green" onclick="showDetail(${i})">اكتشف</button><button class="btn outline" onclick="stamp(${i})">${visited.includes(i)?'✓ تم اكتشافها':'اجمع الختم'}</button></div></div></article>`).join(''):'<div class="empty">لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</div>'}
+function toggleSave(i){saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];persist();renderRegions()}
+function stamp(i){if(!visited.includes(i)){visited.push(i);persist();renderRegions();}showDetail(i)}
+function showDetail(i){let r=regions[i],d=document.getElementById('regionDetail');d.innerHTML=`<h3>${r[2]} ${r[0]}</h3><p>${r[3]}</p><p><b>معالم مقترحة:</b> ${r[4]}</p><p><b>من المأكولات:</b> ${r[5]}</p><button class="btn green" onclick="stamp(${i})">إضافة ختم الاكتشاف</button>`;d.classList.add('show');d.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function updateStats(){let s=visited.length;document.getElementById('homeStamps').textContent=`${s} / ١٣`;document.getElementById('homeScore').textContent=score;let p=document.getElementById('stampProgress');if(p)p.style.width=(s/13*100)+'%'}
+function renderTrip(){updateStats();document.getElementById('stampCount').textContent=`اكتشفت ${visited.length} من ١٣ منطقة`;document.getElementById('stamps').innerHTML=visited.length?visited.map(i=>`<span class="badgeitem">${regions[i][2]} ${regions[i][0]} ✓</span>`).join(''):'<span class="empty">لم تجمع أي ختم بعد. ابدأ باكتشاف المناطق!</span>';document.getElementById('savedList').innerHTML=saved.length?saved.map(i=>`<span class="badgeitem">${regions[i][2]} ${regions[i][0]}</span>`).join(''):'<span style="color:var(--muted)">لم تحفظ مناطق بعد.</span>'}
+function resetProgress(){if(confirm('هل تريد إعادة ضبط الأختام والمناطق المحفوظة والنقاط؟')){saved=[];visited=[];score=0;qi=0;answered=false;persist();renderTrip();renderRegions();renderQ()}}
+const qs=[
+['كم عدد المناطق الإدارية في المملكة؟',['١٠','١٣','١٥','١٧'],1,'المملكة العربية السعودية تضم ١٣ منطقة إدارية.'],
+['أي منطقة تضم المسجد النبوي؟',['الرياض','عسير','المدينة المنورة','تبوك'],2,'المسجد النبوي يقع في المدينة المنورة.'],
+['بماذا تشتهر منطقة القصيم؟',['التمور','الشواطئ الثلجية','الغابات الاستوائية','البراكين'],0,'تشتهر القصيم بالزراعة والتمور.'],
+['أين تقع جزر فرسان؟',['حائل','جازان','الجوف','القصيم'],1,'تقع جزر فرسان في منطقة جازان.'],
+['أي موقع تاريخي يرتبط بتاريخ الدولة السعودية الأولى؟',['الدرعية','جدة الحديثة','كورنيش الدمام','السودة'],0,'الدرعية التاريخية ترتبط بتاريخ الدولة السعودية الأولى.']
+];let qi=0,answered=false,quizPoints=0;
+function renderQ(){let q=qs[qi];answered=false;document.getElementById('qNumber').textContent=`السؤال ${qi+1} من ${qs.length}`;document.getElementById('question').textContent=q[0];document.getElementById('qProgress').style.width=((qi)/qs.length*100)+'%';document.getElementById('feedback').textContent='';document.getElementById('quizHint').textContent='اختر إجابة واحدة.';document.getElementById('nextBtn').disabled=true;document.getElementById('nextBtn').textContent=qi===qs.length-1?'إنهاء المسابقة':'التالي ←';document.getElementById('answers').innerHTML=q[1].map((a,i)=>`<button class="answer" onclick="choose(${i},this)">${a}</button>`).join('')}
+function choose(i,el){if(answered)return;answered=true;let q=qs[qi],ok=i===q[2];el.classList.add(ok?'correct':'wrong');if(ok){quizPoints++;score++;persist();document.getElementById('feedback').textContent='إجابة صحيحة! '+q[3]}else{document.getElementById('answers').children[q[2]].classList.add('correct');document.getElementById('feedback').textContent='حاول مرة أخرى في السؤال القادم. '+q[3]}document.getElementById('score').textContent=quizPoints;document.getElementById('quizHint').textContent=ok?'+١ نقطة':'';document.getElementById('nextBtn').disabled=false}
+function nextQuestion(){if(!answered)return;if(qi<qs.length-1){qi++;renderQ()}else{document.getElementById('question').textContent=`انتهت المسابقة! نتيجتك ${quizPoints} من ${qs.length}.`;document.getElementById('answers').innerHTML='<button class="answer" onclick="restartQuiz()">إعادة المسابقة</button>';document.getElementById('feedback').textContent='أحسنت! استمر في اكتشاف مناطق المملكة.';document.getElementById('nextBtn').disabled=true;document.getElementById('qProgress').style.width='100%'}}
+function restartQuiz(){qi=0;quizPoints=0;document.getElementById('score').textContent='٠';renderQ()}
+updateStats();renderQ();
+</script></body></html>
